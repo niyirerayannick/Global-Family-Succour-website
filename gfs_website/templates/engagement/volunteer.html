@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Become a Volunteer" page_subtitle="Share your gifts and serve families in need." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-3xl mx-auto card p-6 md:p-10">
+    {% include 'partials/form_errors.html' %}
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ form.website }}
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-1">Full Name *</label>
+          {{ form.full_name }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Email *</label>
+          {{ form.email }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Phone *</label>
+          {{ form.phone }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Location</label>
+          {{ form.location }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Skills</label>
+        {{ form.skills }}
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-1">Availability</label>
+          {{ form.availability }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Area of Interest</label>
+          {{ form.area_of_interest }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Message</label>
+        {{ form.message }}
+      </div>
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

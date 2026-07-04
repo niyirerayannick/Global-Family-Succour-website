@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title=page.title|default:"About Global Family Succour Organization" page_subtitle=page.intro %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-4xl mx-auto prose-gfs">
+    {% if page and page.content %}
+      {{ page.content|safe }}
+    {% else %}
+      <p>Global Family Succour Organization (GFS) is a Christian, non-profit organization dedicated to supporting and empowering families in need, especially those facing suffering. Rooted in biblical principles, GFS aims to reflect God’s love and compassion through programs and activities that restore hope, strengthen families, and empower communities.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% for section in sections %}
+<section class="section-padding {% cycle 'bg-gfs-cream' '' %}">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-10 items-center {% if forloop.counter|divisibleby:2 %}lg:[direction:rtl]{% endif %}">
+      <div class="{% if forloop.counter|divisibleby:2 %}lg:[direction:ltr]{% endif %}">
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-gfs-green mb-4">{{ section.title }}</h2>
+        {% if section.subtitle %}<p class="text-gfs-gold font-medium mb-4">{{ section.subtitle }}</p>{% endif %}
+        <div class="prose-gfs">{{ section.content|safe }}</div>
+        {% if section.button_text %}
+        <a href="{{ section.button_url }}" class="btn-primary mt-6">{{ section.button_text }}</a>
+        {% endif %}
+      </div>
+      {% if section.image %}
+      <div class="{% if forloop.counter|divisibleby:2 %}lg:[direction:ltr]{% endif %}">
+        <img src="{{ section.image.url }}" alt="{{ section.title }}" class="rounded-2xl shadow-lg w-full object-cover aspect-[4/3]">
+      </div>
+      {% else %}
+      <div class="rounded-2xl bg-gfs-green/10 aspect-[4/3] flex items-center justify-center text-gfs-green text-6xl {% if forloop.counter|divisibleby:2 %}lg:[direction:ltr]{% endif %}">✦</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% empty %}
+<section class="section-padding bg-gfs-cream">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+    <div class="card p-6">
+      <h3 class="font-display font-bold text-gfs-green text-xl mb-3">Our Vision</h3>
+      <p class="text-gray-600">{{ site_settings.vision }}</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-display font-bold text-gfs-green text-xl mb-3">Our Mission</h3>
+      <p class="text-gray-600">{{ site_settings.mission }}</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="font-display font-bold text-gfs-green text-xl mb-3">Our Values</h3>
+      <div class="flex flex-wrap gap-2">
+        {% for value in values %}
+        <span class="badge badge-green">{{ value.title }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{% if values %}
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="font-display text-3xl font-bold text-gfs-green text-center mb-10">Our Values</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for value in values %}
+      <div class="card p-6">
+        <h3 class="font-display font-bold text-gfs-green text-lg mb-2">{{ value.title }}</h3>
+        {% if value.description %}<p class="text-gray-600 text-sm">{{ value.description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if team_members %}
+<section class="section-padding bg-gfs-cream">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="font-display text-3xl font-bold text-gfs-green text-center mb-10">Team Members</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for member in team_members %}
+      <div class="card p-6 text-center">
+        {% if member.photo %}
+        <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="w-24 h-24 rounded-full object-cover mx-auto mb-4">
+        {% else %}
+        <div class="w-24 h-24 rounded-full bg-gfs-green text-white flex items-center justify-center text-2xl font-bold mx-auto mb-4">{{ member.name|first }}</div>
+        {% endif %}
+        <h3 class="font-semibold text-gfs-green">{{ member.name }}</h3>
+        <p class="text-sm text-gfs-gold">{{ member.position }}</p>
+        {% if member.bio %}<p class="text-sm text-gray-600 mt-2">{{ member.bio|truncatewords:20 }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if partners %}
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="font-display text-3xl font-bold text-gfs-green text-center mb-10">Our Partners</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for partner in partners %}
+      <div class="card p-6 text-center flex flex-col items-center justify-center">
+        {% if partner.logo %}
+        <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="h-16 object-contain mb-3">
+        {% endif %}
+        <h3 class="font-semibold text-gfs-green">{{ partner.name }}</h3>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,95 @@
+{% load static %}
+<section class="relative z-10 -mb-10 overflow-hidden px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1180px] bg-gfs-green text-white rounded-2xl shadow-xl px-6 py-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-12 rounded-full bg-white/15 grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 9c0 7-7.5 12-7.5 12S4.5 16 4.5 9a7.5 7.5 0 1115 0z"/></svg></span>
+        <div><p class="text-xs text-blue-100">Address</p><p class="font-bold">{{ site_settings.address|default:"Rwanda" }}</p></div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-12 rounded-full bg-white/15 grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5A2.25 2.25 0 0119.5 19.5h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0l-9.75 6.75L2.25 6.75"/></svg></span>
+        <div><p class="text-xs text-blue-100">Send Email</p><a href="mailto:{{ site_settings.email }}" class="font-bold hover:underline">{{ site_settings.email|default:"info@globalfamilysuccour.org" }}</a></div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-12 rounded-full bg-white/15 grid place-items-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293a1.125 1.125 0 01-1.21.38 12.035 12.035 0 01-7.143-7.143 1.125 1.125 0 01.38-1.21l1.293-.97c.36-.27.527-.731.417-1.173L6.963 3.102A1.125 1.125 0 005.872 2.25H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></span>
+        <div><p class="text-xs text-blue-100">Call Emergency</p><a href="tel:{{ site_settings.phone }}" class="font-bold hover:underline">{{ site_settings.phone|default:"+250784816879" }}</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#102432] text-white pt-24">
+  <div class="container-main pb-12">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          {% if site_settings.logo %}
+          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.short_name|default:'GFS' }}" class="h-12 w-auto bg-white rounded-lg px-2 py-1">
+          {% else %}
+          <img src="{% static 'images/logo.png' %}" alt="{{ site_settings.short_name|default:'GFS' }}" class="h-12 w-auto bg-white rounded-lg px-2 py-1">
+          {% endif %}
+          <span class="font-bold">{{ site_settings.short_name|default:"GFS" }}</span>
+        </div>
+        <p class="text-base leading-relaxed text-gray-300">{{ site_settings.footer_description|default:"Global Family Succour Organization supports and empowers families in need through holistic care, counseling, social assistance, and community development." }}</p>
+        <div class="flex gap-2 mt-5">
+          {% if site_settings.facebook %}<a href="{{ site_settings.facebook }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-gfs-green transition" aria-label="Facebook">f</a>{% endif %}
+          {% if site_settings.instagram %}<a href="{{ site_settings.instagram }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-gfs-green transition" aria-label="Instagram">ig</a>{% endif %}
+          {% if site_settings.youtube %}<a href="{{ site_settings.youtube }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-gfs-green transition" aria-label="YouTube">yt</a>{% endif %}
+          {% if site_settings.linkedin %}<a href="{{ site_settings.linkedin }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-gfs-green transition" aria-label="LinkedIn">in</a>{% endif %}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg mb-5">Quick Links</h3>
+        <ul class="space-y-3 text-base text-gray-300">
+          <li><a href="{% url 'pages:about' %}" class="hover:text-white transition">About Us</a></li>
+          <li><a href="{% url 'services:list' %}" class="hover:text-white transition">Our Services</a></li>
+          <li><a href="{% url 'programs:list' %}" class="hover:text-white transition">Our Programs</a></li>
+          <li><a href="{% url 'projects:list' %}" class="hover:text-white transition">Projects</a></li>
+          <li><a href="{% url 'engagement:contact' %}" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg mb-5">Recent Posts</h3>
+        <div class="space-y-4">
+          {% for post in footer_recent_posts %}
+          <a href="{{ post.url }}" class="group flex gap-3">
+            <div class="w-16 h-14 rounded-lg overflow-hidden image-fallback shrink-0">
+              {% if post.image %}<img src="{{ post.image }}" alt="{{ post.title }}" class="w-full h-full object-cover">{% endif %}
+            </div>
+            <div>
+              <p class="text-xs text-gfs-green font-bold">{{ post.meta }}</p>
+              <p class="text-sm leading-snug text-gray-200 group-hover:text-white">{{ post.title|truncatewords:9 }}</p>
+            </div>
+          </a>
+          {% empty %}
+          <a href="{% url 'press:press_room' %}" class="text-sm text-gray-300 hover:text-white">Press room updates will appear here.</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg mb-5">Contact Us</h3>
+        <ul class="space-y-3 text-base text-gray-300 mb-5">
+          <li>{{ site_settings.email|default:"info@globalfamilysuccour.org" }}</li>
+          <li>{{ site_settings.phone|default:"+250784816879" }}</li>
+          <li>{{ site_settings.address|default:"Rwanda" }}</li>
+        </ul>
+        <form action="{% url 'engagement:contact' %}" method="get" class="flex overflow-hidden rounded-full bg-white">
+          <input type="email" name="email" placeholder="Your Email" class="min-w-0 flex-1 px-4 py-3 text-sm text-gray-900 outline-none">
+          <button type="submit" class="px-4 bg-gfs-green text-white" aria-label="Contact"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 12h12m0 0l-5-5m5 5l-5 5"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-main py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-400">
+      <p>&copy; {% now "Y" %} {{ site_settings.organization_name|default:"Global Family Succour Organization" }}. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="{% url 'pages:privacy' %}" class="hover:text-white transition">Privacy Policy</a>
+        <a href="{% url 'pages:terms' %}" class="hover:text-white transition">Terms and Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

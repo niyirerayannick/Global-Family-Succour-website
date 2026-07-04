@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title=project.title page_subtitle=project.short_description %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-4xl mx-auto">
+    {% if project.image %}
+    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-full rounded-2xl shadow-lg mb-8 aspect-[21/9] object-cover">
+    {% endif %}
+    <div class="flex flex-wrap gap-3 mb-8">
+      <span class="badge badge-green">{{ project.get_status_display }}</span>
+      {% if project.category %}<span class="badge badge-gold">{{ project.category }}</span>{% endif %}
+      {% if project.start_date %}<span class="text-sm text-gray-500">Started {{ project.start_date|date:"M Y" }}</span>{% endif %}
+    </div>
+    <div class="prose-gfs">{{ project.description|safe }}</div>
+    {% if project.impact_summary %}
+    <div class="mt-8 p-6 bg-gfs-cream rounded-2xl">
+      <h3 class="font-display font-bold text-gfs-green mb-2">Impact Summary</h3>
+      <p class="text-gray-700">{{ project.impact_summary }}</p>
+    </div>
+    {% endif %}
+    {% if gallery %}
+    <div class="mt-10 grid sm:grid-cols-2 gap-4">
+      {% for item in gallery %}
+      <figure>
+        <img src="{{ item.image.url }}" alt="{{ item.caption }}" class="rounded-xl w-full object-cover aspect-[4/3]">
+        {% if item.caption %}<figcaption class="text-sm text-gray-500 mt-2">{{ item.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

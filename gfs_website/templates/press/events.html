@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Events" page_subtitle="Upcoming and recent events from GFS." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap gap-2 mb-8">
+      <a href="{% url 'press:events' %}" class="badge {% if not current_type %}badge-green{% else %}badge-gray{% endif %}">All</a>
+      <a href="?type=upcoming" class="badge {% if current_type == 'upcoming' %}badge-green{% else %}badge-gray{% endif %}">Upcoming</a>
+      <a href="?type=recent" class="badge {% if current_type == 'recent' %}badge-green{% else %}badge-gray{% endif %}">Recent</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for event in events %}
+        {% include 'partials/event_card.html' %}
+      {% empty %}
+        {% include 'partials/empty_state.html' %}
+      {% endfor %}
+    </div>
+    {% include 'partials/pagination.html' %}
+  </div>
+</section>
+{% endblock %}

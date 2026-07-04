@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | GFS Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="min-h-screen bg-gfs-cream flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+    <div class="text-center mb-8">
+      <img src="{% static 'images/logo.png' %}" alt="Global Family Succour Organization" class="h-16 w-auto mx-auto mb-4 object-contain">
+      <h1 class="font-bold text-xl text-gfs-green">Dashboard Login</h1>
+      <p class="text-sm text-gray-500 mt-1">Global Family Succour Organization</p>
+    </div>
+    {% if form.errors %}
+    <div class="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg">Invalid username or password.</div>
+    {% endif %}
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium mb-1" for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" required autofocus class="form-input">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1" for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" required class="form-input">
+      </div>
+      <button type="submit" class="btn-primary w-full">Sign In</button>
+    </form>
+    <p class="text-center text-sm text-gray-500 mt-6">
+      <a href="{% url 'pages:home' %}" class="text-gfs-green hover:underline">← Back to website</a>
+    </p>
+  </div>
+</body>
+</html>

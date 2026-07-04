@@ -1,0 +1,82 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+{% with page_title="Dashboard" %}{% endwith %}
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
+  <a href="{% url 'dashboard:help_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Help Requests</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.help_requests }}</p>
+  </a>
+  <a href="{% url 'dashboard:help_list' %}?status=new" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">New Help Requests</p>
+    <p class="text-2xl font-bold text-amber-600 mt-1">{{ stats.new_help_requests }}</p>
+  </a>
+  <a href="{% url 'dashboard:contact_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Contact Messages</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.contact_messages }}</p>
+  </a>
+  <a href="{% url 'dashboard:volunteer_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Volunteers</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.volunteers }}</p>
+  </a>
+  <a href="{% url 'dashboard:partner_app_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Partners</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.partners }}</p>
+  </a>
+  <a href="{% url 'dashboard:member_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Members</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.members }}</p>
+  </a>
+  <a href="{% url 'dashboard:donation_record_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Donations</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.donations }}</p>
+  </a>
+  <a href="{% url 'dashboard:project_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Published Projects</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.projects }}</p>
+  </a>
+  <a href="{% url 'dashboard:event_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Upcoming Events</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.upcoming_events }}</p>
+  </a>
+  <a href="{% url 'dashboard:publication_list' %}" class="stat-card hover:shadow-md transition">
+    <p class="text-xs text-gray-500 uppercase">Publications</p>
+    <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.publications }}</p>
+  </a>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <h2 class="font-semibold text-gfs-green mb-4">Recent Help Requests</h2>
+    <div class="space-y-3">
+      {% for item in recent_help %}
+      <a href="{% url 'dashboard:help_detail' item.pk %}" class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50">
+        <div>
+          <p class="font-medium text-sm">{{ item.full_name }}</p>
+          <p class="text-xs text-gray-500">{{ item.get_help_type_display }}</p>
+        </div>
+        <span class="badge badge-gold">{{ item.get_status_display }}</span>
+      </a>
+      {% empty %}
+      <p class="text-sm text-gray-500">No help requests yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <h2 class="font-semibold text-gfs-green mb-4">Recent Contact Messages</h2>
+    <div class="space-y-3">
+      {% for item in recent_messages %}
+      <a href="{% url 'dashboard:contact_detail' item.pk %}" class="flex justify-between items-center p-3 rounded-lg hover:bg-gray-50">
+        <div>
+          <p class="font-medium text-sm">{{ item.name }}</p>
+          <p class="text-xs text-gray-500">{{ item.subject }}</p>
+        </div>
+        <span class="badge badge-blue">{{ item.get_status_display }}</span>
+      </a>
+      {% empty %}
+      <p class="text-sm text-gray-500">No messages yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

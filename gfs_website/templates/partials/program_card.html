@@ -1,0 +1,14 @@
+<a href="{{ program.get_absolute_url }}" class="card block group">
+  {% if program.image %}
+  <div class="aspect-[16/10] overflow-hidden">
+    <img src="{{ program.image.url }}" alt="{{ program.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+  </div>
+  {% else %}
+  <div class="aspect-[16/10] bg-gradient-to-br from-gfs-green to-gfs-light flex items-center justify-center text-white text-4xl">✦</div>
+  {% endif %}
+  <div class="p-6">
+    <h3 class="font-display text-lg font-bold text-gfs-green mb-2">{{ program.title }}</h3>
+    <p class="text-gray-600 text-sm leading-relaxed">{{ program.short_description|truncatewords:30 }}</p>
+    <span class="inline-block mt-4 text-sm font-semibold text-gfs-green group-hover:underline">Explore program →</span>
+  </div>
+</a>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title=page.title page_subtitle=page.intro %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-4xl mx-auto prose-gfs">
+    {{ page.content|safe }}
+  </div>
+</section>
+
+{% for section in sections %}
+<section class="section-padding {% cycle 'bg-gfs-cream' '' %}">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="font-display text-2xl font-bold text-gfs-green mb-4">{{ section.title }}</h2>
+    <div class="prose-gfs">{{ section.content|safe }}</div>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

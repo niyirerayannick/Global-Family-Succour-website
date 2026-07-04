@@ -1,0 +1,22 @@
+<nav aria-label="Breadcrumb" class="text-sm text-blue-100/80 mb-2">
+  <ol class="flex flex-wrap items-center gap-2">
+    <li><a href="{% url 'pages:home' %}" class="hover:text-white">Home</a></li>
+    {% if breadcrumbs %}
+      {% for crumb in breadcrumbs %}
+      <li class="flex items-center gap-2">
+        <span>/</span>
+        {% if crumb.url %}
+        <a href="{{ crumb.url }}" class="hover:text-white">{{ crumb.label }}</a>
+        {% else %}
+        <span class="text-white">{{ crumb.label }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    {% else %}
+      <li class="flex items-center gap-2">
+        <span>/</span>
+        <span class="text-white">{{ page_title }}</span>
+      </li>
+    {% endif %}
+  </ol>
+</nav>

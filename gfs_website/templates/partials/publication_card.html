@@ -1,0 +1,15 @@
+<a href="{{ publication.get_absolute_url }}" class="card block group">
+  <div class="p-6 flex gap-4">
+    {% if publication.cover_image %}
+    <img src="{{ publication.cover_image.url }}" alt="" class="w-20 h-28 object-cover rounded-lg flex-shrink-0">
+    {% else %}
+    <div class="w-20 h-28 bg-gfs-cream rounded-lg flex items-center justify-center text-gfs-green flex-shrink-0">📄</div>
+    {% endif %}
+    <div>
+      <span class="badge badge-gold mb-2">{{ publication.get_publication_type_display }}</span>
+      <h3 class="font-display font-bold text-gfs-green group-hover:underline">{{ publication.title }}</h3>
+      {% if publication.year %}<p class="text-sm text-gray-500 mt-1">{{ publication.year }}</p>{% endif %}
+      <p class="text-gray-600 text-sm mt-2">{{ publication.short_description|truncatewords:15 }}</p>
+    </div>
+  </div>
+</a>

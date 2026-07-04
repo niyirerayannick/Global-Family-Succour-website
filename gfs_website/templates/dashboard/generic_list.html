@@ -1,0 +1,56 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+  <form method="get" class="flex flex-wrap gap-2" hx-get="" hx-target="#table-body" hx-trigger="keyup changed delay:300ms from:input, change from:select">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search..." class="dash-input w-48">
+    {% if status_choices %}
+    <select name="status" class="dash-input w-40">
+      <option value="">All statuses</option>
+      {% for value, label in status_choices %}
+      <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    {% if has_publish %}
+    <select name="published" class="dash-input w-36">
+      <option value="">All</option>
+      <option value="1" {% if published == '1' %}selected{% endif %}>Published</option>
+      <option value="0" {% if published == '0' %}selected{% endif %}>Unpublished</option>
+    </select>
+    {% endif %}
+    <button type="submit" class="px-4 py-2 bg-gfs-green text-white rounded-lg text-sm font-medium">Filter</button>
+  </form>
+  {% if create_url and user.can_edit %}
+  <a href="{{ create_url }}" class="px-4 py-2 bg-gfs-green text-white rounded-lg text-sm font-medium hover:bg-gfs-dark">+ Add New</a>
+  {% endif %}
+</div>
+
+<div class="table-wrap">
+  <table class="dash-table">
+    <thead>
+      <tr>
+        {% for field, label in columns %}
+        <th>{{ label }}</th>
+        {% endfor %}
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+      {% include 'dashboard/partials/table_rows.html' %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="mt-4 flex justify-center gap-2">
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&status={{ status }}&published={{ published }}" class="px-3 py-1 border rounded text-sm">Previous</a>
+  {% endif %}
+  <span class="px-3 py-1 text-sm text-gray-500">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&status={{ status }}&published={{ published }}" class="px-3 py-1 border rounded text-sm">Next</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

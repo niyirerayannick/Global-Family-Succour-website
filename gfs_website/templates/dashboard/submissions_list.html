@@ -1,0 +1,51 @@
+{% extends 'dashboard/generic_list.html' %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+  <form method="get" class="flex flex-wrap gap-2">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search..." class="dash-input w-48">
+    {% if status_choices %}
+    <select name="status" class="dash-input w-40">
+      <option value="">All statuses</option>
+      {% for value, label in status_choices %}
+      <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    <button type="submit" class="px-4 py-2 bg-gfs-green text-white rounded-lg text-sm font-medium">Filter</button>
+  </form>
+  {% if 'help' in request.resolver_match.url_name %}
+  <a href="{% url 'dashboard:help_export' %}?status={{ status }}" class="px-4 py-2 border border-gfs-green text-gfs-green rounded-lg text-sm font-medium hover:bg-gfs-cream">Export CSV</a>
+  {% elif 'contact' in request.resolver_match.url_name %}
+  <a href="{% url 'dashboard:contact_export' %}" class="px-4 py-2 border border-gfs-green text-gfs-green rounded-lg text-sm font-medium hover:bg-gfs-cream">Export CSV</a>
+  {% endif %}
+</div>
+
+<div class="table-wrap">
+  <table class="dash-table">
+    <thead>
+      <tr>
+        {% for field, label in columns %}
+        <th>{{ label }}</th>
+        {% endfor %}
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% include 'dashboard/partials/table_rows.html' %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="mt-4 flex justify-center gap-2">
+  {% if page_obj.has_previous %}
+  <a href="?page={{ page_obj.previous_page_number }}&q={{ q }}&status={{ status }}" class="px-3 py-1 border rounded text-sm">Previous</a>
+  {% endif %}
+  <span class="px-3 py-1 text-sm text-gray-500">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a href="?page={{ page_obj.next_page_number }}&q={{ q }}&status={{ status }}" class="px-3 py-1 border rounded text-sm">Next</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Become a Partner" page_subtitle="Partner with GFS to expand our impact." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-3xl mx-auto card p-6 md:p-10">
+    {% include 'partials/form_errors.html' %}
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {{ form.website }}
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium mb-1">Organization Name *</label>
+          {{ form.organization_name }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Contact Person *</label>
+          {{ form.contact_person }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Email *</label>
+          {{ form.email }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Phone *</label>
+          {{ form.phone }}
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Partnership Type</label>
+        {{ form.partnership_type }}
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Message</label>
+        {{ form.message }}
+      </div>
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

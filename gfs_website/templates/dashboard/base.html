@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title|default:"Dashboard" }}{% endblock %} | GFS Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gfs: { green: '#167ca9', dark: '#0f5a7a', light: '#1f96c9', cream: '#f4f9fc', gold: '#c9a227' }
+
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  {{ form.media }}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-800" x-data="{ sidebarOpen: false }" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-40 w-64 bg-gfs-dark text-white transform transition-transform lg:translate-x-0 lg:static"
+           :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
+      <div class="h-16 flex items-center gap-2 px-4 border-b border-white/10">
+        <img src="{% static 'images/logo.png' %}" alt="GFS" class="h-9 w-auto max-w-[140px] object-contain bg-white rounded px-1.5 py-0.5">
+        <a href="{% url 'dashboard:home' %}" class="font-bold text-sm leading-tight">Dashboard</a>
+      </div>
+      <nav class="p-3 space-y-1 overflow-y-auto h-[calc(100vh-4rem)] text-sm">
+        <a href="{% url 'dashboard:home' %}" class="dash-sidebar-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Dashboard</a>
+        <a href="{% url 'dashboard:site_settings' %}" class="dash-sidebar-link">Site Settings</a>
+
+        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Home Page</p>
+        <a href="{% url 'dashboard:hero_list' %}" class="dash-sidebar-link">Hero Slides</a>
+        <a href="{% url 'dashboard:impact_list' %}" class="dash-sidebar-link">Impact Stats</a>
+        <a href="{% url 'dashboard:testimonial_list' %}" class="dash-sidebar-link">Testimonials</a>
+        <a href="{% url 'dashboard:value_list' %}" class="dash-sidebar-link">Values</a>
+        <a href="{% url 'dashboard:jumpin_list' %}" class="dash-sidebar-link">Jump In Options</a>
+
+        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Content</p>
+        <a href="{% url 'dashboard:page_list' %}" class="dash-sidebar-link">Pages</a>
+        <a href="{% url 'dashboard:service_list' %}" class="dash-sidebar-link">Services</a>
+        <a href="{% url 'dashboard:program_list' %}" class="dash-sidebar-link">Programs</a>
+        <a href="{% url 'dashboard:project_list' %}" class="dash-sidebar-link">Projects</a>
+        <a href="{% url 'dashboard:event_list' %}" class="dash-sidebar-link">Events</a>
+        <a href="{% url 'dashboard:publication_list' %}" class="dash-sidebar-link">Publications</a>
+        <a href="{% url 'dashboard:report_list' %}" class="dash-sidebar-link">Annual Reports</a>
+        <a href="{% url 'dashboard:gallery_list' %}" class="dash-sidebar-link">Gallery</a>
+        <a href="{% url 'dashboard:team_list' %}" class="dash-sidebar-link">Team Members</a>
+        <a href="{% url 'dashboard:partner_list' %}" class="dash-sidebar-link">Partners</a>
+
+        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Submissions</p>
+        <a href="{% url 'dashboard:help_list' %}" class="dash-sidebar-link">Need Help Requests</a>
+        <a href="{% url 'dashboard:contact_list' %}" class="dash-sidebar-link">Contact Messages</a>
+        <a href="{% url 'dashboard:volunteer_list' %}" class="dash-sidebar-link">Volunteer Applications</a>
+        <a href="{% url 'dashboard:partner_app_list' %}" class="dash-sidebar-link">Partner Applications</a>
+        <a href="{% url 'dashboard:member_list' %}" class="dash-sidebar-link">Member Applications</a>
+
+        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Donations</p>
+        <a href="{% url 'dashboard:donation_content' %}" class="dash-sidebar-link">Donation Content</a>
+        <a href="{% url 'dashboard:donation_method_list' %}" class="dash-sidebar-link">Donation Methods</a>
+        <a href="{% url 'dashboard:donation_record_list' %}" class="dash-sidebar-link">Donation Records</a>
+
+        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Legal & Users</p>
+        <a href="{% url 'dashboard:legal_list' %}" class="dash-sidebar-link">Legal Pages</a>
+        {% if user.is_super_admin %}
+        <a href="{% url 'dashboard:user_list' %}" class="dash-sidebar-link">Users and Roles</a>
+        {% endif %}
+
+        <div class="pt-4 border-t border-white/10 mt-4">
+          <a href="{% url 'pages:home' %}" target="_blank" class="dash-sidebar-link">View Website</a>
+          <a href="{% url 'accounts:logout' %}" class="dash-sidebar-link">Logout</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Overlay -->
+    <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 bg-black/40 z-30 lg:hidden" x-cloak></div>
+
+    <!-- Main -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8">
+        <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="font-semibold text-lg text-gfs-green">{{ page_title|default:"Dashboard" }}</h1>
+        <div class="flex items-center gap-3 text-sm">
+          <span class="hidden sm:inline text-gray-500">{{ user.get_full_name|default:user.username }}</span>
+          <span class="badge badge-green">{{ user.get_role_display|default:"Admin" }}</span>
+        </div>
+      </header>
+
+      {% if messages %}
+      <div class="px-4 lg:px-8 pt-4 space-y-2">
+        {% for message in messages %}
+        <div class="rounded-lg px-4 py-3 text-sm {% if message.tags == 'success' %}bg-green-50 text-green-800{% elif message.tags == 'error' %}bg-red-50 text-red-800{% else %}bg-blue-50 text-blue-800{% endif %}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <main class="flex-1 p-4 lg:p-8">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <style>[x-cloak]{display:none!important}</style>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

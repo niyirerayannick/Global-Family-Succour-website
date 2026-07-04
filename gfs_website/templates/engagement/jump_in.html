@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Jump In" page_subtitle="Join us in restoring families, empowering youth, and building strong communities." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 gap-8">
+      {% for option in options %}
+      <div class="card p-8">
+        <div class="w-14 h-14 rounded-full bg-gfs-cream text-gfs-green flex items-center justify-center text-2xl mb-4">✦</div>
+        <h2 class="font-display text-2xl font-bold text-gfs-green mb-3">{{ option.title }}</h2>
+        <p class="text-gray-600 mb-6 leading-relaxed">{{ option.description }}</p>
+        <a href="{{ option.button_url }}" class="btn-primary">{{ option.button_text }}</a>
+      </div>
+      {% empty %}
+      <div class="card p-8">
+        <h2 class="font-display text-2xl font-bold text-gfs-green mb-3">Become a Member</h2>
+        <p class="text-gray-600 mb-6">Join the GFS family and support our mission.</p>
+        <a href="{% url 'engagement:member' %}" class="btn-primary">Apply</a>
+      </div>
+      <div class="card p-8">
+        <h2 class="font-display text-2xl font-bold text-gfs-green mb-3">Become a Partner</h2>
+        <p class="text-gray-600 mb-6">Partner with us to expand our impact.</p>
+        <a href="{% url 'engagement:partner' %}" class="btn-primary">Partner</a>
+      </div>
+      <div class="card p-8">
+        <h2 class="font-display text-2xl font-bold text-gfs-green mb-3">Become a Volunteer</h2>
+        <p class="text-gray-600 mb-6">Share your skills and time with families in need.</p>
+        <a href="{% url 'engagement:volunteer' %}" class="btn-primary">Volunteer</a>
+      </div>
+      <div class="card p-8">
+        <h2 class="font-display text-2xl font-bold text-gfs-green mb-3">Donate</h2>
+        <p class="text-gray-600 mb-6">Support counseling, emergency assistance, and community development.</p>
+        <a href="{% url 'donations:donate' %}" class="btn-primary">Donate</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

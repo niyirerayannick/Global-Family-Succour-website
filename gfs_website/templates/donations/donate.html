@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title=content.title|default:"Donate" page_subtitle="Your generosity helps restore families and empower communities." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+    <div>
+      <div class="prose-gfs mb-8">
+        {% if content.description %}
+          {{ content.description|safe }}
+        {% else %}
+          <p>GFS welcomes voluntary donations to support its programs and services for families in need. Donations are used to support counseling, emergency social assistance, youth empowerment, community development, publications, and family restoration initiatives.</p>
+        {% endif %}
+      </div>
+
+      {% if methods %}
+      <h2 class="font-display text-xl font-bold text-gfs-green mb-4">Ways to Give</h2>
+      <div class="space-y-4 mb-8">
+        {% for method in methods %}
+        <div class="card p-5">
+          <h3 class="font-semibold text-gfs-green">{{ method.title }}</h3>
+          <p class="text-sm text-gray-500 mb-2">{{ method.get_method_type_display }}</p>
+          {% if method.details %}<p class="text-gray-700 whitespace-pre-line">{{ method.details }}</p>{% endif %}
+          {% if method.instructions %}<p class="text-sm text-gray-500 mt-2">{{ method.instructions }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if content.bank_account_info %}
+      <div class="card p-5 mb-4">
+        <h3 class="font-semibold text-gfs-green mb-2">Bank Account</h3>
+        <p class="text-gray-700 whitespace-pre-line">{{ content.bank_account_info }}</p>
+      </div>
+      {% endif %}
+      {% if content.mobile_money_info %}
+      <div class="card p-5 mb-4">
+        <h3 class="font-semibold text-gfs-green mb-2">Mobile Money</h3>
+        <p class="text-gray-700 whitespace-pre-line">{{ content.mobile_money_info }}</p>
+      </div>
+      {% endif %}
+      {% if content.payment_link %}
+      <a href="{{ content.payment_link }}" target="_blank" rel="noopener" class="btn-secondary">Pay Online</a>
+      {% endif %}
+    </div>
+
+    <div class="card p-6 md:p-8">
+      <h2 class="font-display text-xl font-bold text-gfs-green mb-6">Donation Interest Form</h2>
+      {% include 'partials/form_errors.html' %}
+      <form method="post" class="space-y-5">
+        {% csrf_token %}
+        {{ form.website }}
+        <div>
+          <label class="block text-sm font-medium mb-1">Donor Name *</label>
+          {{ form.donor_name }}
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-medium mb-1">Email</label>
+            {{ form.email }}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone</label>
+            {{ form.phone }}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Amount *</label>
+            {{ form.amount }}
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Currency</label>
+            {{ form.currency }}
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Donation Purpose</label>
+          {{ form.donation_purpose }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Payment Method</label>
+          {{ form.payment_method }}
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Notes</label>
+          {{ form.notes }}
+        </div>
+        <button type="submit" class="btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

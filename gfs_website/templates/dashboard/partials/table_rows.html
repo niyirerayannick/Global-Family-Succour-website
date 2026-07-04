@@ -1,0 +1,40 @@
+{% load dashboard_tags %}
+{% for object in object_list %}
+<tr>
+  {% for field, label in columns %}
+  <td>
+    {% if field == 'is_published' %}
+      {% if object.is_published %}<span class="badge badge-green">Published</span>{% else %}<span class="badge badge-gray">Draft</span>{% endif %}
+    {% elif field == 'is_featured' %}
+      {% if object.is_featured %}<span class="badge badge-gold">Featured</span>{% else %}—{% endif %}
+    {% elif field == 'is_active' %}
+      {% if object.is_active %}<span class="badge badge-green">Active</span>{% else %}<span class="badge badge-red">Inactive</span>{% endif %}
+    {% elif field == 'status' or field == 'help_type' or field == 'event_type' or field == 'publication_type' or field == 'method_type' or field == 'role' or field == 'template_type' %}
+      <span class="badge badge-blue">{{ object|get_attr:field }}</span>
+    {% elif field == 'amount' %}
+      {{ object.amount }} {{ object.currency }}
+    {% elif field == 'number' %}
+      {{ object.number }}{{ object.suffix }}
+    {% else %}
+      {{ object|get_attr:field }}
+    {% endif %}
+  </td>
+  {% endfor %}
+  <td class="whitespace-nowrap space-x-2">
+    {% if detail_url_name %}
+      <a href="{% url detail_url_name object.pk %}" class="text-gfs-green text-sm font-medium hover:underline">View</a>
+    {% else %}
+      {% if edit_url_name and user.can_edit %}
+      <a href="{% url edit_url_name object.pk %}" class="text-gfs-green text-sm font-medium hover:underline">Edit</a>
+      {% endif %}
+      {% if delete_url_name and user.can_edit %}
+      <a href="{% url delete_url_name object.pk %}" class="text-red-600 text-sm font-medium hover:underline">Delete</a>
+      {% endif %}
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="{{ columns|length|add:1 }}" class="text-center text-gray-500 py-8">No records found.</td>
+</tr>
+{% endfor %}

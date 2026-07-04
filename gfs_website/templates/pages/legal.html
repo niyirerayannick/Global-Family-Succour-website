@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title=page.title %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-4xl mx-auto">
+    <div class="prose-gfs prose max-w-none">
+      {{ page.content|safe }}
+    </div>
+    {% if page.bible_verse %}
+    <blockquote class="mt-12 p-6 bg-gfs-cream rounded-2xl border-l-4 border-gfs-gold">
+      <p class="font-display italic text-gfs-green text-lg">“{{ page.bible_verse }}”</p>
+    </blockquote>
+    {% endif %}
+    <p class="mt-8 text-sm text-gray-500">Last updated: {{ page.updated_at|date:"F j, Y" }}</p>
+  </div>
+</section>
+{% endblock %}

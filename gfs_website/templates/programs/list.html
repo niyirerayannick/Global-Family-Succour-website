@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Our Programs" page_subtitle="Holistic programs that restore families, empower youth, and transform communities." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8">
+      {% for program in programs %}
+        {% include 'partials/program_card.html' %}
+      {% empty %}
+        {% include 'partials/empty_state.html' %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

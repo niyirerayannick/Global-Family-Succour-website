@@ -1,0 +1,13 @@
+<a href="{{ service.get_absolute_url }}" class="card block group">
+  <div class="p-6">
+    <div class="w-12 h-12 rounded-xl bg-gfs-cream text-gfs-green flex items-center justify-center text-xl mb-4 group-hover:bg-gfs-green group-hover:text-white transition">
+      ❤
+    </div>
+    <h3 class="font-display text-lg font-bold text-gfs-green mb-2">{{ service.title }}</h3>
+    {% if service.subtitle %}
+    <p class="text-sm text-gfs-gold font-medium mb-2">{{ service.subtitle }}</p>
+    {% endif %}
+    <p class="text-gray-600 text-sm leading-relaxed">{{ service.short_description|truncatewords:25 }}</p>
+    <span class="inline-block mt-4 text-sm font-semibold text-gfs-green group-hover:underline">Learn more →</span>
+  </div>
+</a>

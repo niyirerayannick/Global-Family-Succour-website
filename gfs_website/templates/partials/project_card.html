@@ -1,0 +1,18 @@
+<a href="{{ project.get_absolute_url }}" class="card block group">
+  {% if project.image %}
+  <div class="aspect-[16/10] overflow-hidden relative">
+    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    <span class="absolute top-3 left-3 badge badge-green">{{ project.get_status_display }}</span>
+  </div>
+  {% else %}
+  <div class="aspect-[16/10] bg-gfs-cream flex items-center justify-center relative">
+    <span class="text-4xl text-gfs-green">◎</span>
+    <span class="absolute top-3 left-3 badge badge-green">{{ project.get_status_display }}</span>
+  </div>
+  {% endif %}
+  <div class="p-6">
+    {% if project.category %}<span class="text-xs font-semibold text-gfs-gold uppercase tracking-wide">{{ project.category }}</span>{% endif %}
+    <h3 class="font-display text-lg font-bold text-gfs-green mb-2">{{ project.title }}</h3>
+    <p class="text-gray-600 text-sm leading-relaxed">{{ project.short_description|truncatewords:25 }}</p>
+  </div>
+</a>

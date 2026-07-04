@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Research and Publications" page_subtitle="Research articles and publications from Global Family Succour Organization." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 gap-6">
+      {% for publication in publications %}
+        {% include 'partials/publication_card.html' %}
+      {% empty %}
+        {% include 'partials/empty_state.html' %}
+      {% endfor %}
+    </div>
+    {% include 'partials/pagination.html' %}
+  </div>
+</section>
+{% endblock %}

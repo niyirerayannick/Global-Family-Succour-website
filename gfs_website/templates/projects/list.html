@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% with page_title="Our Projects" page_subtitle="Community initiatives that build hope, strengthen homes, and transform lives." %}
+{% include 'partials/page_header.html' %}
+{% endwith %}
+
+<section class="section-padding">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap gap-2 mb-8">
+      <a href="{% url 'projects:list' %}" class="badge {% if not current_status %}badge-green{% else %}badge-gray{% endif %}">All</a>
+      <a href="?status=active" class="badge {% if current_status == 'active' %}badge-green{% else %}badge-gray{% endif %}">Active</a>
+      <a href="?status=upcoming" class="badge {% if current_status == 'upcoming' %}badge-green{% else %}badge-gray{% endif %}">Upcoming</a>
+      <a href="?status=completed" class="badge {% if current_status == 'completed' %}badge-green{% else %}badge-gray{% endif %}">Completed</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for project in projects %}
+        {% include 'partials/project_card.html' %}
+      {% empty %}
+        {% include 'partials/empty_state.html' %}
+      {% endfor %}
+    </div>
+    {% include 'partials/pagination.html' %}
+  </div>
+</section>
+{% endblock %}
