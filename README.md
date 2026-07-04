@@ -104,7 +104,32 @@ python manage.py seed_gfs_content
 
 Seeds site settings, hero slide, vision/mission/values, services, programs, projects, legal pages, donation methods, impact stats, Jump In options, and the default admin user.
 
+## Deploy on Coolify (SQLite)
+
+Full guide: **[COOLIFY.md](COOLIFY.md)**
+
+Quick checklist:
+
+1. Create a Coolify **Application** from this repo (Dockerfile)
+2. Set port **8000**
+3. Add **persistent storage** mounted at `/data` (keeps SQLite + media)
+4. Set environment variables:
+
+```env
+SECRET_KEY=your-long-random-secret
+DEBUG=False
+ALLOWED_HOSTS=yourdomain.com,www.yourdomain.com
+CSRF_TRUSTED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+DATA_DIR=/data
+USE_POSTGRES=False
+SECURE_SSL_REDIRECT=False
+PORT=8000
+```
+
+5. Deploy, then log in at `/dashboard/` (`admin` / `admin123`) and change the password
+
 ## PostgreSQL (production)
+
 
 Set in `.env`:
 

@@ -13,14 +13,27 @@ env = environ.Env(
     ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1']),
     USE_POSTGRES=(bool, False),
     MAINTENANCE_MODE=(bool, False),
+    SECURE_SSL_REDIRECT=(bool, False),
 )
 
-
-environ.Env.read_env(os.path.join(BASE_DIR.parent, '.env'))
+# Load .env from project root (works locally and in Coolify/Docker)
+environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 
 SECRET_KEY = env('SECRET_KEY', default='django-insecure-gfs-dev-key-change-in-production-xyz123')
 DEBUG = env('DEBUG')
 ALLOWED_HOSTS = env('ALLOWED_HOSTS')
+
+# Persistent data directory (SQLite + media).
+# Local default: project root. Coolify: set DATA_DIR=/data and mount a volume there.
+DATA_DIR = Path(env('DATA_DIR', default=str(BASE_DIR)))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+
+# Coolify / reverse-proxy support
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -101,12 +114,17 @@ if env('USE_POSTGRES'):
         }
     }
 else:
+    # SQLite lives under DATA_DIR so Coolify persistent storage keeps data across deploys
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': DATA_DIR / 'db.sqlite3',
+            'OPTIONS': {
+                'timeout': 20,
+            },
         }
     }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -128,10 +146,13 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 if DEBUG:
     STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
 else:
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+    # Compressed (not manifest) avoids deploy failures on missing source maps
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = DATA_DIR / 'media'
+MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
+
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -154,11 +175,14 @@ if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_SSL_REDIRECT = env.bool('SECURE_SSL_REDIRECT', default=True)
-    SECURE_HSTS_SECONDS = 31536000
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
+    # Coolify terminates TLS; keep False unless you know you need app-level redirects
+    SECURE_SSL_REDIRECT = env('SECURE_SSL_REDIRECT')
+    SECURE_HSTS_SECONDS = env.int('SECURE_HSTS_SECONDS', default=0)
+    if SECURE_HSTS_SECONDS:
+        SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+        SECURE_HSTS_PRELOAD = True
     X_FRAME_OPTIONS = 'DENY'
+
 
 # File upload limits
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10MB
