@@ -1,3 +1,5 @@
+from django.conf import settings as django_settings
+
 from apps.press.models import Event, Publication
 
 from .models import SiteSetting
@@ -33,7 +35,15 @@ def site_settings(request):
             'type': 'Publication',
         })
 
+    maintenance_forced = getattr(django_settings, 'MAINTENANCE_MODE', False)
+    maintenance_active = maintenance_forced or bool(
+        settings and settings.maintenance_mode
+    )
+
     return {
         'site_settings': settings,
         'footer_recent_posts': footer_recent_posts[:3],
+        'maintenance_active': maintenance_active,
+        'maintenance_forced': maintenance_forced,
     }
+

@@ -7,6 +7,8 @@ app_name = 'dashboard'
 urlpatterns = [
     path('', views.DashboardHomeView.as_view(), name='home'),
     path('site-settings/', views.SiteSettingsView.as_view(), name='site_settings'),
+    path('maintenance/toggle/', views.MaintenanceToggleView.as_view(), name='maintenance_toggle'),
+
 
     # Hero
     path('hero-slides/', views.HeroSlideListView.as_view(), name='hero_list'),

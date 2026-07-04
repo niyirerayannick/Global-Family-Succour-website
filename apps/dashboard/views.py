@@ -75,8 +75,13 @@ class DashboardHomeView(DashboardAccessMixin, TemplateView):
     template_name = 'dashboard/home.html'
 
     def get_context_data(self, **kwargs):
+        from django.conf import settings as django_settings
+
         ctx = super().get_context_data(**kwargs)
+        site = SiteSetting.load()
         ctx['page_title'] = 'Dashboard'
+        ctx['maintenance_mode'] = site.maintenance_mode
+        ctx['maintenance_forced'] = getattr(django_settings, 'MAINTENANCE_MODE', False)
         ctx['stats'] = {
             'help_requests': HelpRequest.objects.count(),
             'new_help_requests': HelpRequest.objects.filter(status=StatusChoices.NEW).count(),
@@ -94,6 +99,35 @@ class DashboardHomeView(DashboardAccessMixin, TemplateView):
         ctx['recent_help'] = HelpRequest.objects.all()[:5]
         ctx['recent_messages'] = ContactMessage.objects.all()[:5]
         return ctx
+
+
+class MaintenanceToggleView(EditRequiredMixin, View):
+    """Quick toggle for maintenance mode from the dashboard."""
+
+    def post(self, request):
+        from django.conf import settings as django_settings
+
+        if getattr(django_settings, 'MAINTENANCE_MODE', False):
+            messages.error(
+                request,
+                'Maintenance mode is forced on by the server environment (MAINTENANCE_MODE=True). '
+                'Update your .env file to turn it off.',
+            )
+            return redirect('dashboard:home')
+
+        site = SiteSetting.load()
+        site.maintenance_mode = not site.maintenance_mode
+        site.save(update_fields=['maintenance_mode', 'updated_at'])
+        if site.maintenance_mode:
+            messages.warning(
+                request,
+                'Maintenance mode is ON. Public visitors will see the maintenance page. '
+                'Staff and dashboard users can still access the site.',
+            )
+        else:
+            messages.success(request, 'Maintenance mode is OFF. The public website is live again.')
+        return redirect(request.META.get('HTTP_REFERER') or 'dashboard:home')
+
 
 
 # ---- Generic CRUD helpers ----

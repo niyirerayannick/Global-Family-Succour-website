@@ -97,6 +97,19 @@ class SiteSetting(BaseModel):
     default_meta_title = models.CharField(max_length=200, blank=True)
     default_meta_description = models.TextField(blank=True)
     default_meta_image = models.ImageField(upload_to='seo/', blank=True, null=True)
+    maintenance_mode = models.BooleanField(
+        default=False,
+        help_text='When enabled, public visitors see a maintenance page. Staff and dashboard users can still access the site.',
+    )
+    maintenance_message = models.TextField(
+        blank=True,
+        default=(
+            'We are currently performing scheduled maintenance to improve your experience. '
+            'Please check back shortly. Thank you for your patience.'
+        ),
+        help_text='Message shown on the public maintenance page.',
+    )
+
 
     class Meta:
         verbose_name = 'Site Setting'

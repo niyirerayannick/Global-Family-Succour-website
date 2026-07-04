@@ -12,7 +12,9 @@ env = environ.Env(
     DEBUG=(bool, True),
     ALLOWED_HOSTS=(list, ['localhost', '127.0.0.1']),
     USE_POSTGRES=(bool, False),
+    MAINTENANCE_MODE=(bool, False),
 )
+
 
 environ.Env.read_env(os.path.join(BASE_DIR.parent, '.env'))
 
@@ -58,7 +60,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_htmx.middleware.HtmxMiddleware',
+    'apps.core.middleware.MaintenanceModeMiddleware',
 ]
+
+# Force maintenance mode for all public visitors (overrides dashboard toggle when True)
+MAINTENANCE_MODE = env('MAINTENANCE_MODE')
+
 
 ROOT_URLCONF = 'config.urls'
 

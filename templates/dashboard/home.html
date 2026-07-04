@@ -1,8 +1,34 @@
 {% extends 'dashboard/base.html' %}
 
 {% block content %}
-{% with page_title="Dashboard" %}{% endwith %}
+<div class="bg-white rounded-xl border border-gray-200 p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div>
+    <h2 class="font-semibold text-gfs-green">Maintenance Mode</h2>
+    <p class="text-sm text-gray-500 mt-1">
+      {% if maintenance_forced %}
+        Forced ON by environment. Public site is unavailable.
+      {% elif maintenance_mode %}
+        ON — public visitors see the maintenance page. Staff can still use the dashboard.
+      {% else %}
+        OFF — the public website is live.
+      {% endif %}
+    </p>
+    <a href="{% url 'dashboard:site_settings' %}" class="text-xs text-gfs-green hover:underline mt-1 inline-block">Edit message in Site Settings</a>
+  </div>
+  {% if user.can_edit %}
+  <form method="post" action="{% url 'dashboard:maintenance_toggle' %}">
+    {% csrf_token %}
+    <button type="submit"
+      class="px-5 py-2.5 rounded-lg text-sm font-semibold {% if maintenance_mode or maintenance_forced %}bg-amber-600 hover:bg-amber-700 text-white{% else %}bg-gfs-green hover:bg-gfs-dark text-white{% endif %}"
+      {% if maintenance_forced %}disabled title="Controlled by MAINTENANCE_MODE in .env"{% endif %}>
+      {% if maintenance_mode or maintenance_forced %}Disable Maintenance{% else %}Enable Maintenance{% endif %}
+    </button>
+  </form>
+  {% endif %}
+</div>
+
 <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
+
   <a href="{% url 'dashboard:help_list' %}" class="stat-card hover:shadow-md transition">
     <p class="text-xs text-gray-500 uppercase">Help Requests</p>
     <p class="text-2xl font-bold text-gfs-green mt-1">{{ stats.help_requests }}</p>

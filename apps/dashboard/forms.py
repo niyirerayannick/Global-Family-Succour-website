@@ -45,7 +45,13 @@ class SiteSettingForm(forms.ModelForm):
             'vision': forms.Textarea(attrs=TEXTAREA),
             'mission': forms.Textarea(attrs=TEXTAREA),
             'default_meta_description': forms.Textarea(attrs=TEXTAREA),
+            'maintenance_message': forms.Textarea(attrs=TEXTAREA),
         }
+        labels = {
+            'maintenance_mode': 'Enable maintenance mode',
+            'maintenance_message': 'Maintenance page message',
+        }
+
 
 
 class HeroSlideForm(forms.ModelForm):

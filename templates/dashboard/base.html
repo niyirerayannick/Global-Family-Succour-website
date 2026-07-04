@@ -97,6 +97,26 @@
         </div>
       </header>
 
+      {% if maintenance_active %}
+      <div class="px-4 lg:px-8 pt-4">
+        <div class="rounded-lg px-4 py-3 text-sm bg-amber-50 text-amber-900 border border-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <strong>Maintenance mode is active.</strong>
+            Public visitors see the maintenance page.
+            {% if maintenance_forced %}
+            <span class="block sm:inline text-amber-800">Forced by server setting <code class="text-xs bg-amber-100 px-1 rounded">MAINTENANCE_MODE=True</code>.</span>
+            {% endif %}
+          </div>
+          {% if user.can_edit and not maintenance_forced %}
+          <form method="post" action="{% url 'dashboard:maintenance_toggle' %}">
+            {% csrf_token %}
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700">Turn Off</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+
       {% if messages %}
       <div class="px-4 lg:px-8 pt-4 space-y-2">
         {% for message in messages %}
@@ -106,6 +126,7 @@
         {% endfor %}
       </div>
       {% endif %}
+
 
       <main class="flex-1 p-4 lg:p-8">
         {% block content %}{% endblock %}
