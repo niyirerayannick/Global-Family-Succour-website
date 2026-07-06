@@ -23,7 +23,14 @@ class HomeView(TemplateView):
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        settings = SiteSetting.load()
+        try:
+            settings = SiteSetting.load()
+        except Exception:
+            settings = SiteSetting(
+                organization_name='Global Family Succour Organization',
+                tagline='Restoring Families. Empowering Youth. Building Strong Communities.',
+            )
+
         upcoming_events = list(
             Event.objects.filter(is_published=True, event_type=Event.EventType.UPCOMING)[:3]
         )

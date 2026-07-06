@@ -1,5 +1,5 @@
 {% load static %}
-<div x-data="{ open: false, homeOpen: false, pagesOpen: false, donationOpen: false, eventOpen: false, blogOpen: false, mobilePages: false, mobileDonation: false, mobileEvent: false, mobileBlog: false }">
+<div x-data="{ open: false, whoOpen: false, programsOpen: false, pressOpen: false, involvedOpen: false, mobileWho: false, mobilePrograms: false, mobilePress: false, mobileInvolved: false }">
   <div class="overflow-hidden bg-[#17212b] text-white text-xs">
     <div class="mx-auto flex min-h-11 w-full max-w-[1560px] items-stretch justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
       <div class="relative -ml-4 bg-gfs-green px-4 py-3 pr-10 font-semibold sm:-ml-6 sm:px-6 lg:-ml-8 xl:-ml-10 2xl:-ml-12">
@@ -28,63 +28,58 @@
           {% else %}
           <img src="{% static 'images/logo.png' %}" alt="{{ site_settings.organization_name|default:'GFS' }}" class="h-10 w-auto object-contain">
           {% endif %}
-          {% comment %} <span class="text-2xl font-black tracking-tight text-[#17212b]">{{ site_settings.short_name|default:"GFS" }}</span> {% endcomment %}
         </a>
 
         <div class="hidden min-w-0 items-center justify-center gap-5 text-sm font-semibold text-[#17212b] xl:flex">
-          <div class="relative" @click.outside="homeOpen = false">
-            <button type="button" @click="homeOpen = !homeOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Home <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="homeOpen" x-cloak x-transition class="absolute left-0 mt-6 w-48 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-              <a href="{% url 'pages:home' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Homepage</a>
+          <a href="{% url 'pages:home' %}" class="hover:text-gfs-green">Home</a>
+
+          <div class="relative" @click.outside="whoOpen = false">
+            <button type="button" @click="whoOpen = !whoOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Who We Are <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div x-show="whoOpen" x-cloak x-transition class="absolute left-0 mt-6 w-64 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+              <a href="{% url 'pages:about' %}#about-us" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">About Us</a>
+              <a href="{% url 'pages:about' %}#vision-mission-values" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Vision, Mission and Values</a>
+              <a href="{% url 'pages:about' %}#team" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Our Team</a>
             </div>
           </div>
-          <a href="{% url 'pages:about' %}" class="hover:text-gfs-green">About</a>
-          <div class="relative" @click.outside="pagesOpen = false">
-            <button type="button" @click="pagesOpen = !pagesOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Pages <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="pagesOpen" x-cloak x-transition class="absolute left-0 mt-6 w-60 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-              <a href="{% url 'programs:list' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Programs</a>
-              <a href="{% url 'services:list' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Services</a>
-              <a href="{% url 'projects:list' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Projects</a>
-              <a href="{% url 'engagement:need_help' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Need Help</a>
-              <a href="{% url 'engagement:jump_in' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Jump In</a>
-              <a href="{% url 'pages:privacy' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Privacy Policy</a>
-              <a href="{% url 'pages:terms' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Terms and Conditions</a>
+
+          <div class="relative" @click.outside="programsOpen = false">
+            <button type="button" @click="programsOpen = !programsOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Our Programs <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div x-show="programsOpen" x-cloak x-transition class="absolute left-0 mt-6 w-72 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+              <a href="{% url 'programs:list' %}" class="block px-4 py-2 font-semibold hover:bg-gfs-cream hover:text-gfs-green">All Programs</a>
+              {% for program in nav_programs %}
+              <a href="{{ program.get_absolute_url }}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">{{ program.title }}</a>
+              {% empty %}
+              <span class="block px-4 py-2 text-gray-500">No programs yet</span>
+              {% endfor %}
             </div>
           </div>
-          <div class="relative" @click.outside="donationOpen = false">
-            <button type="button" @click="donationOpen = !donationOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Donation <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="donationOpen" x-cloak x-transition class="absolute left-0 mt-6 w-52 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-              <a href="{% url 'donations:donate' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Donate</a>
-              <a href="{% url 'engagement:partner' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Become a Partner</a>
-              <a href="{% url 'engagement:volunteer' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Volunteer</a>
-            </div>
-          </div>
-          <div class="relative" @click.outside="eventOpen = false">
-            <button type="button" @click="eventOpen = !eventOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Event <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="eventOpen" x-cloak x-transition class="absolute left-0 mt-6 w-48 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-              <a href="{% url 'press:events' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Events</a>
+
+          <a href="{% url 'projects:list' %}" class="hover:text-gfs-green">Our Projects</a>
+
+          <div class="relative" @click.outside="pressOpen = false">
+            <button type="button" @click="pressOpen = !pressOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Press Room <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div x-show="pressOpen" x-cloak x-transition class="absolute left-0 mt-6 w-60 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
               <a href="{% url 'press:press_room' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Press Room</a>
+              <a href="{% url 'press:publications' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Publications</a>
+              <a href="{% url 'press:press_room' %}#success-stories" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Success Stories</a>
+              <a href="{% url 'press:events' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Events</a>
             </div>
           </div>
-          <div class="relative" @click.outside="blogOpen = false">
-            <button type="button" @click="blogOpen = !blogOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Blog <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="blogOpen" x-cloak x-transition class="absolute left-0 mt-6 w-64 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-              <a href="{% url 'press:publications' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Research and Publications</a>
-              <a href="{% url 'press:annual_reports' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Annual Reports</a>
+
+          <div class="relative" @click.outside="involvedOpen = false">
+            <button type="button" @click="involvedOpen = !involvedOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Get Involved <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div x-show="involvedOpen" x-cloak x-transition class="absolute left-0 mt-6 w-60 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+              <a href="{% url 'engagement:volunteer' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Become a Volunteer</a>
+              <a href="{% url 'engagement:partner' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Become a Partner</a>
+              <a href="{% url 'engagement:member' %}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Become a Member</a>
             </div>
           </div>
-          <a href="{% url 'engagement:contact' %}" class="hover:text-gfs-green">Contact</a>
         </div>
 
         <div class="hidden items-center gap-4 xl:flex">
-          <a href="{% url 'press:press_room' %}" class="text-[#17212b] hover:text-gfs-green" aria-label="Search">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.1-5.15a6.25 6.25 0 11-12.5 0 6.25 6.25 0 0112.5 0z"/></svg>
-          </a>
-          <a href="{% url 'engagement:jump_in' %}" class="inline-flex items-center gap-2 rounded-full bg-gfs-green px-4 py-2 text-sm font-black text-white hover:bg-gfs-dark transition">
-            <span class="grid h-8 w-8 place-items-center rounded-full bg-white text-gfs-green">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
-            </span>
-            Join With us
+          <a href="{% url 'donations:donate' %}" class="inline-flex items-center gap-2 rounded-full bg-gfs-green px-5 py-3 text-sm font-black text-white hover:bg-gfs-dark transition">
+            Donate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
           </a>
         </div>
 
@@ -96,13 +91,54 @@
 
       <div x-show="open" x-cloak x-transition class="xl:hidden border-t border-gray-100 py-4 space-y-1 text-base">
         <a href="{% url 'pages:home' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Home</a>
-        <a href="{% url 'pages:about' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">About</a>
-        <a href="{% url 'services:list' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Services</a>
-        <a href="{% url 'projects:list' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Projects</a>
-        <a href="{% url 'press:events' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Event</a>
-        <a href="{% url 'press:publications' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Blog</a>
-        <a href="{% url 'engagement:contact' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Contact</a>
-        <a href="{% url 'engagement:jump_in' %}" class="mt-3 block rounded-full bg-gfs-green px-4 py-3 text-center font-bold text-white">Join With Us</a>
+
+        <button type="button" @click="mobileWho = !mobileWho" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gfs-cream">
+          <span>Who We Are</span>
+          <svg class="w-4 h-4 transition" :class="mobileWho ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div x-show="mobileWho" x-cloak x-transition class="pl-4">
+          <a href="{% url 'pages:about' %}#about-us" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">About Us</a>
+          <a href="{% url 'pages:about' %}#vision-mission-values" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Vision, Mission and Values</a>
+          <a href="{% url 'pages:about' %}#team" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Our Team</a>
+        </div>
+
+        <button type="button" @click="mobilePrograms = !mobilePrograms" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gfs-cream">
+          <span>Our Programs</span>
+          <svg class="w-4 h-4 transition" :class="mobilePrograms ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div x-show="mobilePrograms" x-cloak x-transition class="pl-4">
+          <a href="{% url 'programs:list' %}" class="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-gfs-cream">All Programs</a>
+          {% for program in nav_programs %}
+          <a href="{{ program.get_absolute_url }}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">{{ program.title }}</a>
+          {% empty %}
+          <span class="block rounded-lg px-3 py-2 text-sm text-gray-500">No programs yet</span>
+          {% endfor %}
+        </div>
+
+        <a href="{% url 'projects:list' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Our Projects</a>
+
+        <button type="button" @click="mobilePress = !mobilePress" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gfs-cream">
+          <span>Press Room</span>
+          <svg class="w-4 h-4 transition" :class="mobilePress ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div x-show="mobilePress" x-cloak x-transition class="pl-4">
+          <a href="{% url 'press:press_room' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Press Room</a>
+          <a href="{% url 'press:publications' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Publications</a>
+          <a href="{% url 'press:press_room' %}#success-stories" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Success Stories</a>
+          <a href="{% url 'press:events' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Events</a>
+        </div>
+
+        <button type="button" @click="mobileInvolved = !mobileInvolved" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gfs-cream">
+          <span>Get Involved</span>
+          <svg class="w-4 h-4 transition" :class="mobileInvolved ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div x-show="mobileInvolved" x-cloak x-transition class="pl-4">
+          <a href="{% url 'engagement:volunteer' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Become a Volunteer</a>
+          <a href="{% url 'engagement:partner' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Become a Partner</a>
+          <a href="{% url 'engagement:member' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Become a Member</a>
+        </div>
+
+        <a href="{% url 'donations:donate' %}" class="mt-3 block rounded-full bg-gfs-green px-4 py-3 text-center font-bold text-white">Donate</a>
       </div>
     </nav>
   </header>

@@ -18,6 +18,7 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400..700,0..1,0">
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -27,58 +28,67 @@
 <body class="bg-gray-50 text-gray-800" x-data="{ sidebarOpen: false }" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   <div class="min-h-screen flex">
     <!-- Sidebar -->
-    <aside class="fixed inset-y-0 left-0 z-40 w-64 bg-gfs-dark text-white transform transition-transform lg:translate-x-0 lg:static"
+    <aside class="fixed inset-y-0 left-0 z-40 w-72 bg-gfs-dark text-white transform transition-transform lg:translate-x-0 lg:static"
            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
-      <div class="h-16 flex items-center gap-2 px-4 border-b border-white/10">
-        <img src="{% static 'images/logo.png' %}" alt="GFS" class="h-9 w-auto max-w-[140px] object-contain bg-white rounded px-1.5 py-0.5">
-        <a href="{% url 'dashboard:home' %}" class="font-bold text-sm leading-tight">Dashboard</a>
+      <div class="h-20 flex items-center gap-3 px-4 border-b border-white/10 bg-white/5">
+        <img src="{% static 'images/logo.png' %}" alt="GFS" class="h-11 w-auto max-w-[150px] object-contain bg-white rounded-lg px-2 py-1">
+        <a href="{% url 'dashboard:home' %}" class="min-w-0">
+          <span class="block font-bold text-sm leading-tight">GFS Admin</span>
+          <span class="block text-xs text-white/60 truncate">Content dashboard</span>
+        </a>
       </div>
-      <nav class="p-3 space-y-1 overflow-y-auto h-[calc(100vh-4rem)] text-sm">
-        <a href="{% url 'dashboard:home' %}" class="dash-sidebar-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Dashboard</a>
-        <a href="{% url 'dashboard:site_settings' %}" class="dash-sidebar-link">Site Settings</a>
+      {% with current_url=request.resolver_match.url_name %}
+      <nav class="p-3 space-y-1 overflow-y-auto h-[calc(100vh-5rem)] text-sm">
+        <a href="{% url 'dashboard:home' %}" class="dash-sidebar-link {% if current_url == 'home' %}active{% endif %}" @click="sidebarOpen = false">
+          <span class="material-symbols-rounded dash-sidebar-icon">dashboard</span><span>Dashboard</span>
+        </a>
+        <a href="{% url 'dashboard:site_settings' %}" class="dash-sidebar-link {% if current_url == 'site_settings' %}active{% endif %}" @click="sidebarOpen = false">
+          <span class="material-symbols-rounded dash-sidebar-icon">settings</span><span>Site Settings</span>
+        </a>
 
-        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Home Page</p>
-        <a href="{% url 'dashboard:hero_list' %}" class="dash-sidebar-link">Hero Slides</a>
-        <a href="{% url 'dashboard:impact_list' %}" class="dash-sidebar-link">Impact Stats</a>
-        <a href="{% url 'dashboard:testimonial_list' %}" class="dash-sidebar-link">Testimonials</a>
-        <a href="{% url 'dashboard:value_list' %}" class="dash-sidebar-link">Values</a>
-        <a href="{% url 'dashboard:jumpin_list' %}" class="dash-sidebar-link">Jump In Options</a>
+        <p class="dash-sidebar-heading">Home Page</p>
+        <a href="{% url 'dashboard:hero_list' %}" class="dash-sidebar-link {% if current_url in 'hero_list hero_create hero_edit hero_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">view_carousel</span><span>Hero Slides</span></a>
+        <a href="{% url 'dashboard:impact_list' %}" class="dash-sidebar-link {% if current_url in 'impact_list impact_create impact_edit impact_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">monitoring</span><span>Impact Stats</span></a>
+        <a href="{% url 'dashboard:testimonial_list' %}" class="dash-sidebar-link {% if current_url in 'testimonial_list testimonial_create testimonial_edit testimonial_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">format_quote</span><span>Testimonials</span></a>
+        <a href="{% url 'dashboard:value_list' %}" class="dash-sidebar-link {% if current_url in 'value_list value_create value_edit value_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">favorite</span><span>Values</span></a>
+        <a href="{% url 'dashboard:jumpin_list' %}" class="dash-sidebar-link {% if current_url in 'jumpin_list jumpin_create jumpin_edit jumpin_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">diversity_3</span><span>Jump In Options</span></a>
 
-        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Content</p>
-        <a href="{% url 'dashboard:page_list' %}" class="dash-sidebar-link">Pages</a>
-        <a href="{% url 'dashboard:service_list' %}" class="dash-sidebar-link">Services</a>
-        <a href="{% url 'dashboard:program_list' %}" class="dash-sidebar-link">Programs</a>
-        <a href="{% url 'dashboard:project_list' %}" class="dash-sidebar-link">Projects</a>
-        <a href="{% url 'dashboard:event_list' %}" class="dash-sidebar-link">Events</a>
-        <a href="{% url 'dashboard:publication_list' %}" class="dash-sidebar-link">Publications</a>
-        <a href="{% url 'dashboard:report_list' %}" class="dash-sidebar-link">Annual Reports</a>
-        <a href="{% url 'dashboard:gallery_list' %}" class="dash-sidebar-link">Gallery</a>
-        <a href="{% url 'dashboard:team_list' %}" class="dash-sidebar-link">Team Members</a>
-        <a href="{% url 'dashboard:partner_list' %}" class="dash-sidebar-link">Partners</a>
+        <p class="dash-sidebar-heading">Content</p>
+        <a href="{% url 'dashboard:page_list' %}" class="dash-sidebar-link {% if current_url in 'page_list page_create page_edit page_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">article</span><span>Pages</span></a>
+        <a href="{% url 'dashboard:service_list' %}" class="dash-sidebar-link {% if current_url in 'service_list service_create service_edit service_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">volunteer_activism</span><span>Services</span></a>
+        <a href="{% url 'dashboard:program_list' %}" class="dash-sidebar-link {% if current_url in 'program_list program_create program_edit program_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">school</span><span>Programs</span></a>
+        <a href="{% url 'dashboard:project_list' %}" class="dash-sidebar-link {% if current_url in 'project_list project_create project_edit project_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">workspaces</span><span>Projects</span></a>
+        <a href="{% url 'dashboard:event_list' %}" class="dash-sidebar-link {% if current_url in 'event_list event_create event_edit event_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">event</span><span>Events</span></a>
+        <a href="{% url 'dashboard:publication_list' %}" class="dash-sidebar-link {% if current_url in 'publication_list publication_create publication_edit publication_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">newspaper</span><span>Publications</span></a>
+        <a href="{% url 'dashboard:report_list' %}" class="dash-sidebar-link {% if current_url == 'report_list' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">summarize</span><span>Annual Reports</span></a>
+        <a href="{% url 'dashboard:gallery_list' %}" class="dash-sidebar-link {% if current_url in 'gallery_list gallery_create gallery_edit gallery_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">photo_library</span><span>Gallery</span></a>
+        <a href="{% url 'dashboard:team_list' %}" class="dash-sidebar-link {% if current_url in 'team_list team_create team_edit team_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">groups</span><span>Team Members</span></a>
+        <a href="{% url 'dashboard:partner_list' %}" class="dash-sidebar-link {% if current_url in 'partner_list partner_create partner_edit partner_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">handshake</span><span>Partners</span></a>
 
-        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Submissions</p>
-        <a href="{% url 'dashboard:help_list' %}" class="dash-sidebar-link">Need Help Requests</a>
-        <a href="{% url 'dashboard:contact_list' %}" class="dash-sidebar-link">Contact Messages</a>
-        <a href="{% url 'dashboard:volunteer_list' %}" class="dash-sidebar-link">Volunteer Applications</a>
-        <a href="{% url 'dashboard:partner_app_list' %}" class="dash-sidebar-link">Partner Applications</a>
-        <a href="{% url 'dashboard:member_list' %}" class="dash-sidebar-link">Member Applications</a>
+        <p class="dash-sidebar-heading">Submissions</p>
+        <a href="{% url 'dashboard:help_list' %}" class="dash-sidebar-link {% if current_url in 'help_list help_detail help_export' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">support_agent</span><span>Need Help Requests</span></a>
+        <a href="{% url 'dashboard:contact_list' %}" class="dash-sidebar-link {% if current_url in 'contact_list contact_detail contact_export' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">mail</span><span>Contact Messages</span></a>
+        <a href="{% url 'dashboard:volunteer_list' %}" class="dash-sidebar-link {% if current_url in 'volunteer_list volunteer_detail' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">person_add</span><span>Volunteer Applications</span></a>
+        <a href="{% url 'dashboard:partner_app_list' %}" class="dash-sidebar-link {% if current_url in 'partner_app_list partner_app_detail' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">business_center</span><span>Partner Applications</span></a>
+        <a href="{% url 'dashboard:member_list' %}" class="dash-sidebar-link {% if current_url in 'member_list member_detail' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">badge</span><span>Member Applications</span></a>
 
-        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Donations</p>
-        <a href="{% url 'dashboard:donation_content' %}" class="dash-sidebar-link">Donation Content</a>
-        <a href="{% url 'dashboard:donation_method_list' %}" class="dash-sidebar-link">Donation Methods</a>
-        <a href="{% url 'dashboard:donation_record_list' %}" class="dash-sidebar-link">Donation Records</a>
+        <p class="dash-sidebar-heading">Donations</p>
+        <a href="{% url 'dashboard:donation_content' %}" class="dash-sidebar-link {% if current_url == 'donation_content' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">edit_note</span><span>Donation Content</span></a>
+        <a href="{% url 'dashboard:donation_method_list' %}" class="dash-sidebar-link {% if current_url in 'donation_method_list donation_method_create donation_method_edit donation_method_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">payments</span><span>Donation Methods</span></a>
+        <a href="{% url 'dashboard:donation_record_list' %}" class="dash-sidebar-link {% if current_url in 'donation_record_list donation_record_create donation_record_edit donation_record_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">receipt_long</span><span>Donation Records</span></a>
 
-        <p class="px-4 pt-4 pb-1 text-xs uppercase tracking-wider text-gray-400">Legal & Users</p>
-        <a href="{% url 'dashboard:legal_list' %}" class="dash-sidebar-link">Legal Pages</a>
+        <p class="dash-sidebar-heading">Legal & Users</p>
+        <a href="{% url 'dashboard:legal_list' %}" class="dash-sidebar-link {% if current_url in 'legal_list legal_create legal_edit legal_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">gavel</span><span>Legal Pages</span></a>
         {% if user.is_super_admin %}
-        <a href="{% url 'dashboard:user_list' %}" class="dash-sidebar-link">Users and Roles</a>
+        <a href="{% url 'dashboard:user_list' %}" class="dash-sidebar-link {% if current_url in 'user_list user_create user_edit user_delete' %}active{% endif %}" @click="sidebarOpen = false"><span class="material-symbols-rounded dash-sidebar-icon">manage_accounts</span><span>Users and Roles</span></a>
         {% endif %}
 
-        <div class="pt-4 border-t border-white/10 mt-4">
-          <a href="{% url 'pages:home' %}" target="_blank" class="dash-sidebar-link">View Website</a>
-          <a href="{% url 'accounts:logout' %}" class="dash-sidebar-link">Logout</a>
+        <div class="dash-sidebar-footer">
+          <a href="{% url 'pages:home' %}" target="_blank" class="dash-sidebar-link"><span class="material-symbols-rounded dash-sidebar-icon">open_in_new</span><span>View Website</span></a>
+          <a href="{% url 'accounts:logout' %}" class="dash-sidebar-link"><span class="material-symbols-rounded dash-sidebar-icon">logout</span><span>Logout</span></a>
         </div>
       </nav>
+      {% endwith %}
     </aside>
 
     <!-- Overlay -->

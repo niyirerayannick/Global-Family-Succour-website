@@ -5,7 +5,7 @@
 {% include 'partials/page_header.html' %}
 {% endwith %}
 
-<section class="section-padding">
+<section id="about-us" class="section-padding">
   <div class="max-w-4xl mx-auto prose-gfs">
     {% if page and page.content %}
       {{ page.content|safe }}
@@ -15,6 +15,7 @@
   </div>
 </section>
 
+<div id="vision-mission-values"></div>
 {% for section in sections %}
 <section class="section-padding {% cycle 'bg-gfs-cream' '' %}">
   <div class="max-w-7xl mx-auto">
@@ -77,7 +78,7 @@
 {% endif %}
 
 {% if team_members %}
-<section class="section-padding bg-gfs-cream">
+<section id="team" class="section-padding bg-gfs-cream">
   <div class="max-w-7xl mx-auto">
     <h2 class="font-display text-3xl font-bold text-gfs-green text-center mb-10">Team Members</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -1,5 +1,6 @@
 from django.conf import settings as django_settings
 
+from apps.programs.models import Program
 from apps.press.models import Event, Publication
 
 from .models import SiteSetting
@@ -13,9 +14,11 @@ def site_settings(request):
     try:
         events = list(Event.objects.filter(is_published=True)[:2])
         publications = list(Publication.objects.filter(is_published=True)[:2])
+        nav_programs = list(Program.objects.filter(is_published=True))
     except Exception:
         events = []
         publications = []
+        nav_programs = []
 
     footer_recent_posts = []
     for event in events:
@@ -43,7 +46,7 @@ def site_settings(request):
     return {
         'site_settings': settings,
         'footer_recent_posts': footer_recent_posts[:3],
+        'nav_programs': nav_programs,
         'maintenance_active': maintenance_active,
         'maintenance_forced': maintenance_forced,
     }
-
