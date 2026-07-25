@@ -73,6 +73,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="font-sans antialiased text-gfs-charcoal overflow-x-hidden" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   {% include 'partials/navbar.html' %}
 
   {% if messages %}
@@ -88,7 +89,7 @@
   </div>
   {% endif %}
 
-  <main>
+  <main id="main-content" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 

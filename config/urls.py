@@ -13,7 +13,6 @@ urlpatterns = [
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     path('accounts/', include('apps.accounts.urls')),
     path('dashboard/', include('apps.dashboard.urls')),
-    path('services/', include('apps.services.urls')),
     path('programs/', include('apps.programs.urls')),
     path('projects/', include('apps.projects.urls')),
     path('donate/', include('apps.donations.urls')),

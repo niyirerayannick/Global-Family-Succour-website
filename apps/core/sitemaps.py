@@ -5,7 +5,6 @@ from apps.pages.models import Page
 from apps.press.models import Event, Publication
 from apps.programs.models import Program
 from apps.projects.models import Project
-from apps.services.models import Service
 
 
 class StaticViewSitemap(Sitemap):
@@ -16,7 +15,6 @@ class StaticViewSitemap(Sitemap):
         return [
             'pages:home',
             'pages:about',
-            'services:list',
             'programs:list',
             'projects:list',
             'press:press_room',
@@ -33,14 +31,6 @@ class StaticViewSitemap(Sitemap):
 
     def location(self, item):
         return reverse(item)
-
-
-class ServiceSitemap(Sitemap):
-    changefreq = 'monthly'
-    priority = 0.7
-
-    def items(self):
-        return Service.objects.filter(is_published=True)
 
 
 class ProgramSitemap(Sitemap):
@@ -77,7 +67,6 @@ class PublicationSitemap(Sitemap):
 
 sitemaps = {
     'static': StaticViewSitemap,
-    'services': ServiceSitemap,
     'programs': ProgramSitemap,
     'projects': ProjectSitemap,
     'events': EventSitemap,

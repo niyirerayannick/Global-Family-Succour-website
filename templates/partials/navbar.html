@@ -1,7 +1,7 @@
 {% load static %}
-<div x-data="{ open: false, whoOpen: false, programsOpen: false, pressOpen: false, involvedOpen: false, mobileWho: false, mobilePrograms: false, mobilePress: false, mobileInvolved: false }">
-  <div class="overflow-hidden bg-[#17212b] text-white text-xs">
-    <div class="mx-auto flex min-h-11 w-full max-w-[1560px] items-stretch justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
+<div class="sticky top-0 z-50" x-data="{ open: false, whoOpen: false, programsOpen: false, pressOpen: false, involvedOpen: false, mobileWho: false, mobilePrograms: false, mobilePress: false, mobileInvolved: false }">
+  <div class="overflow-hidden bg-[#102432] text-white text-xs">
+    <div class="mx-auto flex min-h-10 w-full max-w-[1560px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
       <div class="relative -ml-4 bg-gfs-green px-4 py-3 pr-10 font-semibold sm:-ml-6 sm:px-6 lg:-ml-8 xl:-ml-10 2xl:-ml-12">
         <span class="inline-flex items-center gap-2">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.69 18.933l.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 00.281-.145c.186-.1.446-.252.752-.453.61-.401 1.445-1.009 2.28-1.819C15.31 14.89 17 12.493 17 9A7 7 0 103 9c0 3.492 1.69 5.89 3.353 7.505a18.565 18.565 0 002.28 1.82 11.95 11.95 0 00.752.452 5.72 5.72 0 00.281.145l.018.008.006.003zM10 11.5A2.5 2.5 0 1010 6a2.5 2.5 0 000 5.5z" clip-rule="evenodd"/></svg>
@@ -9,33 +9,40 @@
         </span>
         <span class="absolute right-[-28px] top-0 h-full w-8 bg-gfs-green skew-x-[-24deg] origin-top"></span>
       </div>
-      <div class="hidden sm:flex items-center gap-3 py-3">
-        <span>Follow us:</span>
-        {% if site_settings.facebook %}<a href="{{ site_settings.facebook }}" target="_blank" rel="noopener" class="hover:text-gfs-green" aria-label="Facebook">f</a>{% endif %}
-        {% if site_settings.x_twitter %}<a href="{{ site_settings.x_twitter }}" target="_blank" rel="noopener" class="hover:text-gfs-green" aria-label="X">x</a>{% endif %}
-        {% if site_settings.instagram %}<a href="{{ site_settings.instagram }}" target="_blank" rel="noopener" class="hover:text-gfs-green" aria-label="Instagram">ig</a>{% endif %}
-        {% if site_settings.youtube %}<a href="{{ site_settings.youtube }}" target="_blank" rel="noopener" class="hover:text-gfs-green" aria-label="YouTube">yt</a>{% endif %}
+      <div class="hidden items-center gap-5 py-2.5 text-white/80 sm:flex">
+        <a href="mailto:{{ site_settings.email }}" class="inline-flex items-center gap-2 transition hover:text-white">
+          <svg class="h-3.5 w-3.5 text-gfs-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          {{ site_settings.email|default:"info@globalfamilysuccour.org" }}
+        </a>
+        <a href="tel:{{ site_settings.phone }}" class="hidden items-center gap-2 transition hover:text-white md:inline-flex">
+          <svg class="h-3.5 w-3.5 text-gfs-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3l2 5-2 1a16 16 0 007 7l1-2 5 2v3a2 2 0 01-2 2C10.2 21 3 13.8 3 5z"/></svg>
+          {{ site_settings.phone|default:"+250 784 816 879" }}
+        </a>
       </div>
     </div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-white shadow-sm">
+  <header class="relative z-10 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-md">
     <nav class="mx-auto w-full max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-      <div class="flex h-[72px] items-center justify-between gap-4">
-        <a href="{% url 'pages:home' %}" class="flex items-center gap-2 shrink-0">
+      <div class="flex h-[82px] items-center justify-between gap-4">
+        <a href="{% url 'pages:home' %}" class="flex items-center gap-2 shrink-0" aria-label="{{ site_settings.organization_name|default:'Global Family Succour Organization' }} home">
           {% if site_settings.logo %}
-          <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.organization_name }}" class="h-10 w-auto object-contain">
+          <img src="{{ site_settings.logo.url }}" alt="" class="h-12 w-auto object-contain">
           {% else %}
-          <img src="{% static 'images/logo.png' %}" alt="{{ site_settings.organization_name|default:'GFS' }}" class="h-10 w-auto object-contain">
+          <img src="{% static 'images/logo.png' %}" alt="" class="h-12 w-auto object-contain">
           {% endif %}
+          <span class="hidden border-l border-gray-200 pl-3 sm:block">
+            <span class="block text-sm font-black leading-tight text-[#102432]">{{ site_settings.short_name|default:"GFS" }}</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Restoring families</span>
+          </span>
         </a>
 
         <div class="hidden min-w-0 items-center justify-center gap-5 text-sm font-semibold text-[#17212b] xl:flex">
-          <a href="{% url 'pages:home' %}" class="hover:text-gfs-green">Home</a>
+          <a href="{% url 'pages:home' %}" class="hover:text-gfs-green {% if request.resolver_match.view_name == 'pages:home' %}text-gfs-green{% endif %}" {% if request.resolver_match.view_name == 'pages:home' %}aria-current="page"{% endif %}>Home</a>
 
           <div class="relative" @click.outside="whoOpen = false">
-            <button type="button" @click="whoOpen = !whoOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Who We Are <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="whoOpen" x-cloak x-transition class="absolute left-0 mt-6 w-64 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+            <button type="button" @click="whoOpen = !whoOpen" :aria-expanded="whoOpen" aria-controls="who-we-are-menu" class="inline-flex items-center gap-1 hover:text-gfs-green">Who We Are <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div id="who-we-are-menu" x-show="whoOpen" x-cloak x-transition class="absolute left-0 mt-6 w-64 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
               <a href="{% url 'pages:about' %}#about-us" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">About Us</a>
               <a href="{% url 'pages:about' %}#vision-mission-values" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Vision, Mission and Values</a>
               <a href="{% url 'pages:about' %}#team" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">Our Team</a>
@@ -43,8 +50,8 @@
           </div>
 
           <div class="relative" @click.outside="programsOpen = false">
-            <button type="button" @click="programsOpen = !programsOpen" class="inline-flex items-center gap-1 hover:text-gfs-green">Our Programs <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
-            <div x-show="programsOpen" x-cloak x-transition class="absolute left-0 mt-6 w-72 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
+            <button type="button" @click="programsOpen = !programsOpen" :aria-expanded="programsOpen" aria-controls="programs-menu" class="inline-flex items-center gap-1 hover:text-gfs-green">Our Programs <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+            <div id="programs-menu" x-show="programsOpen" x-cloak x-transition class="absolute left-0 mt-6 w-72 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
               <a href="{% url 'programs:list' %}" class="block px-4 py-2 font-semibold hover:bg-gfs-cream hover:text-gfs-green">All Programs</a>
               {% for program in nav_programs %}
               <a href="{{ program.get_absolute_url }}" class="block px-4 py-2 hover:bg-gfs-cream hover:text-gfs-green">{{ program.title }}</a>
@@ -76,20 +83,21 @@
           </div>
         </div>
 
-        <div class="hidden items-center gap-4 xl:flex">
-          <a href="{% url 'donations:donate' %}" class="inline-flex items-center gap-2 rounded-full bg-gfs-green px-5 py-3 text-sm font-black text-white hover:bg-gfs-dark transition">
-            Donate
+        <div class="hidden items-center gap-2 xl:flex">
+          <a href="{% url 'engagement:need_help' %}" class="inline-flex items-center rounded-full px-4 py-2.5 text-sm font-bold text-gfs-dark transition hover:bg-gfs-cream">Get help</a>
+          <a href="{% url 'donations:donate' %}" class="inline-flex items-center gap-2 rounded-full bg-gfs-green px-5 py-3 text-sm font-black text-white shadow-[0_8px_20px_rgba(22,124,169,0.25)] transition hover:-translate-y-0.5 hover:bg-gfs-dark">
+            Donate now
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
           </a>
         </div>
 
-        <button type="button" @click="open = !open" class="xl:hidden grid h-11 w-11 place-items-center rounded-full bg-gfs-cream text-gfs-green" aria-label="Toggle menu">
+        <button type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-navigation" class="xl:hidden grid h-11 w-11 place-items-center rounded-full bg-gfs-cream text-gfs-green" aria-label="Toggle navigation menu">
           <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg x-show="open" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div x-show="open" x-cloak x-transition class="xl:hidden border-t border-gray-100 py-4 space-y-1 text-base">
+      <div id="mobile-navigation" x-show="open" x-cloak x-transition class="max-h-[calc(100vh-122px)] space-y-1 overflow-y-auto border-t border-gray-100 py-4 text-base xl:hidden">
         <a href="{% url 'pages:home' %}" class="block rounded-lg px-3 py-2 hover:bg-gfs-cream">Home</a>
 
         <button type="button" @click="mobileWho = !mobileWho" class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gfs-cream">
@@ -138,7 +146,10 @@
           <a href="{% url 'engagement:member' %}" class="block rounded-lg px-3 py-2 text-sm hover:bg-gfs-cream">Become a Member</a>
         </div>
 
-        <a href="{% url 'donations:donate' %}" class="mt-3 block rounded-full bg-gfs-green px-4 py-3 text-center font-bold text-white">Donate</a>
+        <div class="mt-4 grid grid-cols-2 gap-3 border-t border-gray-100 pt-4">
+          <a href="{% url 'engagement:need_help' %}" class="block rounded-full border border-gfs-green px-4 py-3 text-center font-bold text-gfs-green">Get help</a>
+          <a href="{% url 'donations:donate' %}" class="block rounded-full bg-gfs-green px-4 py-3 text-center font-bold text-white">Donate now</a>
+        </div>
       </div>
     </nav>
   </header>

@@ -2,53 +2,55 @@
 {% load static %}
 
 {% block content %}
-<section class="w-full overflow-hidden bg-white px-4 pt-6 pb-14 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-  <div class="mx-auto w-full max-w-[1560px]" x-data="{ active: 0, count: {{ hero_slides|length|default:1 }} }" x-init="if (count > 1) setInterval(() => active = (active + 1) % count, 5000)">
-    <div class="relative h-[560px] overflow-visible rounded-[28px] image-fallback shadow-sm md:h-[520px] lg:h-[520px] xl:h-[520px]">
+<section class="w-full overflow-hidden bg-white px-4 pb-16 pt-4 sm:px-6 sm:pt-6 lg:px-8 xl:px-10 2xl:px-12">
+  <div class="mx-auto w-full max-w-[1560px]" x-data="{ active: 0, count: {{ hero_slides|length|default:1 }}, paused: false }" x-init="if (count > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!paused) active = (active + 1) % count }, 6000)" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false">
+    <div class="relative h-[600px] overflow-visible rounded-[24px] image-fallback shadow-[0_24px_70px_rgba(16,36,50,0.16)] sm:h-[570px] sm:rounded-[32px] lg:h-[610px]">
       {% for slide in hero_slides %}
-      <article x-show="active === {{ forloop.counter0 }}" x-transition.opacity.duration.500ms class="{% if not forloop.first %}absolute inset-0{% endif %} h-full overflow-hidden rounded-[28px]">
+      <article x-show="active === {{ forloop.counter0 }}" x-transition.opacity.duration.500ms class="{% if not forloop.first %}absolute inset-0{% endif %} h-full overflow-hidden rounded-[24px] sm:rounded-[32px]">
         {% if slide.image %}
         <img src="{{ slide.image.url }}" alt="{{ slide.title }}" class="absolute inset-0 h-full w-full object-cover object-center">
         {% endif %}
-        <div class="absolute inset-0 bg-gradient-to-r from-gfs-green/90 via-gfs-green/70 to-black/20"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-gfs-green/20 via-transparent to-transparent"></div>
-        <div class="absolute left-6 top-1/2 z-10 w-[calc(100%-3rem)] max-w-[650px] -translate-y-1/2 text-white sm:left-10 md:left-12 lg:left-16">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b3d54]/95 via-gfs-green/80 to-black/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#102432]/50 via-transparent to-transparent"></div>
+        <div class="absolute left-6 top-1/2 z-10 w-[calc(100%-3rem)] max-w-[720px] -translate-y-1/2 text-white sm:left-10 md:left-14 lg:left-20">
           <div class="min-w-0">
-            <p class="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.26em] text-white sm:tracking-[0.35em]">
-              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.25l-1.16-1.04C4.72 12.5 2 10.04 2 7.02 2 4.56 3.93 2.65 6.4 2.65c1.39 0 2.73.65 3.6 1.67a4.74 4.74 0 013.6-1.67c2.47 0 4.4 1.91 4.4 4.37 0 3.02-2.72 5.48-6.84 9.2L10 17.25z"/></svg>
-              Change The World Together
+            <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm sm:text-xs">
+              <span class="h-2 w-2 rounded-full bg-gfs-gold"></span>
+              Compassion in action
             </p>
-            <h1 class="max-w-[650px] text-3xl font-extrabold leading-[1.08] tracking-normal sm:text-4xl md:text-5xl lg:text-[52px]">
+            <h1 class="max-w-[720px] font-display text-4xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[64px]">
               {{ slide.title }}
             </h1>
             {% if slide.subtitle %}
             <p class="mt-6 max-w-[620px] text-base font-semibold leading-relaxed text-white/90 md:text-lg">{{ slide.subtitle }}</p>
             {% endif %}
-            {% if slide.button_text %}
-            <a href="{{ slide.button_url }}" class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/10 px-2 py-2 pr-5 text-sm font-black text-white backdrop-blur transition hover:bg-white hover:text-gfs-green">
-              <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-gfs-green">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
-              </span>
-              {{ slide.button_text }}
-            </a>
-            {% endif %}
+            <div class="mt-8 flex flex-wrap gap-3">
+              {% if slide.button_text %}
+              <a href="{{ slide.button_url }}" class="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-black text-gfs-dark shadow-lg transition hover:-translate-y-0.5">
+                {{ slide.button_text }}
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+              </a>
+              {% endif %}
+              <a href="{% url 'engagement:need_help' %}" class="inline-flex items-center rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-black text-white backdrop-blur-sm transition hover:bg-white hover:text-gfs-dark">Request support</a>
+            </div>
           </div>
         </div>
       </article>
       {% empty %}
-      <article class="relative h-full overflow-hidden rounded-[28px]">
+      <article class="relative h-full overflow-hidden rounded-[24px] sm:rounded-[32px]">
         <div class="absolute inset-0 bg-gradient-to-r from-gfs-green/90 via-gfs-green/70 to-black/20"></div>
         <div class="absolute left-6 top-1/2 z-10 w-[calc(100%-3rem)] max-w-[650px] -translate-y-1/2 text-white sm:left-10 md:left-12 lg:left-16">
           <div class="min-w-0">
-            <p class="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.26em] text-white sm:tracking-[0.35em]"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.25l-1.16-1.04C4.72 12.5 2 10.04 2 7.02 2 4.56 3.93 2.65 6.4 2.65c1.39 0 2.73.65 3.6 1.67a4.74 4.74 0 013.6-1.67c2.47 0 4.4 1.91 4.4 4.37 0 3.02-2.72 5.48-6.84 9.2L10 17.25z"/></svg> Change The World Together</p>
-            <h1 class="text-3xl font-extrabold leading-[1.08] sm:text-4xl md:text-5xl lg:text-[52px]">Restoring Families, Rebuilding Hope</h1>
+            <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em]"><span class="h-2 w-2 rounded-full bg-gfs-gold"></span> Compassion in action</p>
+            <h1 class="font-display text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-[64px]">Restoring Families, Rebuilding Hope</h1>
             <p class="mt-6 max-w-[620px] text-base font-semibold leading-relaxed text-white/90 md:text-lg">Supporting families in need through holistic care, counseling, social assistance, and community development.</p>
-            <a href="{% url 'engagement:need_help' %}" class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/10 px-2 py-2 pr-5 text-sm font-black text-white backdrop-blur"><span class="grid h-9 w-9 place-items-center rounded-full bg-white text-gfs-green"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg></span>Need Help</a>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="{% url 'engagement:need_help' %}" class="inline-flex items-center rounded-full bg-white px-6 py-3.5 text-sm font-black text-gfs-dark">Request support</a><a href="{% url 'donations:donate' %}" class="inline-flex items-center rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-black text-white backdrop-blur-sm">Donate now</a></div>
           </div>
         </div>
       </article>
       {% endfor %}
 
+      {% if hero_slides|length > 1 %}
       <div class="absolute bottom-0 left-1/2 z-20 flex h-16 w-[280px] max-w-[calc(100%-2rem)] -translate-x-1/2 translate-y-1/2 items-center justify-center gap-3 rounded-t-[28px] bg-white px-5 shadow-[0_-8px_30px_rgba(0,0,0,0.05)] sm:h-[72px] sm:w-[360px] sm:gap-4">
         <button type="button" @click="active = (active - 1 + count) % count" class="hidden h-px w-9 bg-gfs-green sm:block" aria-label="Previous slide"></button>
         <button type="button" @click="active = (active - 1 + count) % count" class="grid h-8 w-8 place-items-center rounded-full text-gfs-green hover:bg-gfs-cream sm:hidden" aria-label="Previous slide">
@@ -72,86 +74,122 @@
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
+      {% endif %}
     </div>
   </div>
 </section>
 
-<section class="section-padding bg-white">
+{% if impact_stats %}
+<section class="relative z-10 -mt-5 px-4 sm:px-6 lg:px-8" aria-label="Our impact">
   <div class="container-main">
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-      <div class="relative">
-        <div class="organic-image aspect-square max-w-[560px] overflow-hidden image-fallback shadow-lg">
-          {% if site_settings.default_meta_image %}
-          <img src="{{ site_settings.default_meta_image.url }}" alt="{{ site_settings.organization_name }}" class="w-full h-full object-cover">
-          {% else %}
-          <div class="w-full h-full grid place-items-center p-16"><img src="{% static 'images/logo.png' %}" alt="{{ site_settings.short_name|default:'GFS' }}" class="max-h-56 object-contain bg-white/90 rounded-2xl p-6"></div>
-          {% endif %}
-        </div>
-        <div class="absolute right-4 bottom-4 sm:right-12 sm:bottom-8 bg-gfs-green text-white rounded-2xl p-5 shadow-xl min-w-[150px] text-center">
-          {% for stat in impact_stats %}
-          {% if forloop.first %}
-          <p class="text-4xl font-black">{{ stat.number }}{{ stat.suffix }}</p>
-          <p class="text-xs text-blue-50">{{ stat.label }}</p>
-          {% endif %}
-          {% empty %}
-          <p class="text-4xl font-black">15+</p><p class="text-xs text-blue-50">Families and communities served</p>
-          {% endfor %}
-        </div>
+    <div class="grid overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_18px_50px_rgba(16,36,50,0.1)] sm:grid-cols-2 lg:grid-cols-4">
+      {% for stat in impact_stats|slice:":4" %}
+      <div class="flex items-center gap-4 border-b border-gray-100 px-6 py-5 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gfs-cream text-gfs-green">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </span>
+        <div><p class="text-2xl font-black text-[#102432]">{{ stat.number }}{{ stat.suffix }}</p><p class="text-sm leading-tight text-gray-500">{{ stat.label }}</p></div>
       </div>
-      <div>
-        <p class="text-gfs-green text-sm font-bold uppercase tracking-wider mb-3">About Us</p>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-5">We Believe This Life's About Giving Hope To Families.</h2>
-        <div class="text-base md:text-lg text-gray-600 leading-relaxed mb-8 prose-gfs">
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-padding overflow-hidden bg-white {% if impact_stats %}pt-16 lg:pt-24{% endif %}" aria-labelledby="home-about-title">
+  <div class="container-main">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+      <div class="order-2 lg:order-1">
+        <h2 id="home-about-title" class="mb-5 text-3xl font-black leading-tight text-gfs-green md:text-4xl">About Us</h2>
+        <div class="prose-gfs mb-7 max-w-2xl text-base leading-7 text-slate-500 md:leading-8">
           {% if site_settings.who_we_are %}
           {{ site_settings.who_we_are|safe }}
           {% else %}
-          <p>Global Family Succour Organization is a Christian non-profit organization dedicated to supporting and empowering families in need, especially those facing suffering. Rooted in biblical principles, GFS reflects God's love and compassion through holistic care, counseling, social assistance, and community development.</p>
+          <p>Global Family Succour Organization is a Christian non-profit supporting families facing hardship through compassionate care, counseling, social assistance, and community development.</p>
           {% endif %}
         </div>
-        <div class="grid sm:grid-cols-2 gap-5 mb-8">
-          <div class="flex gap-3">
-            <span class="w-12 h-12 rounded-full bg-gfs-cream text-gfs-green grid place-items-center shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
-            <div><h3 class="text-lg font-bold text-gray-900">Our Mission</h3><p class="text-base text-gray-600 mt-1">{{ site_settings.mission|truncatewords:12 }}</p></div>
-          </div>
-          <div class="flex gap-3">
-            <span class="w-12 h-12 rounded-full bg-gfs-cream text-gfs-green grid place-items-center shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg></span>
-            <div><h3 class="text-lg font-bold text-gray-900">Our Vision</h3><p class="text-base text-gray-600 mt-1">{{ site_settings.vision|truncatewords:12 }}</p></div>
-          </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{% url 'pages:about' %}" class="inline-flex min-w-[148px] items-center justify-center gap-3 rounded-full bg-gfs-green px-6 py-3.5 text-sm font-black text-white shadow-[0_10px_24px_rgba(22,124,169,0.18)] transition hover:-translate-y-0.5 hover:bg-gfs-dark">
+            About GFS
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="{% url 'programs:list' %}" class="inline-flex min-w-[170px] items-center justify-center gap-3 rounded-full bg-gfs-green px-6 py-3.5 text-sm font-black text-white shadow-[0_10px_24px_rgba(22,124,169,0.18)] transition hover:-translate-y-0.5 hover:bg-gfs-dark">
+            Our Programs
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
-        <a href="{% url 'pages:about' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gfs-green text-white font-bold hover:bg-gfs-dark transition">Explore More <span>+</span></a>
       </div>
+
+      <div class="relative order-1 mx-auto w-full max-w-[560px] lg:order-2">
+        <span class="absolute -left-7 top-10 h-36 w-36 rounded-full border-[12px] border-gfs-green/15" aria-hidden="true"></span>
+        <span class="absolute -right-8 bottom-8 h-24 w-24 rounded-full border-[10px] border-gfs-green/10" aria-hidden="true"></span>
+        <div class="relative aspect-[10/7] overflow-hidden rounded-[28px] border-4 border-white image-fallback shadow-[0_24px_65px_rgba(16,36,50,0.16)]">
+          {% if site_settings.default_meta_image %}
+          <img src="{{ site_settings.default_meta_image.url }}" alt="{{ site_settings.organization_name }} supporting families and communities" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full w-full place-items-center p-16"><img src="{% static 'images/logo.png' %}" alt="{{ site_settings.short_name|default:'GFS' }}" class="max-h-56 rounded-2xl bg-white/90 p-6 object-contain"></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-7 md:grid-cols-3 lg:mt-16">
+      <article class="group flex flex-col items-center justify-center rounded-[18px] bg-gfs-green px-7 py-8 text-center text-white shadow-[0_16px_40px_rgba(22,124,169,0.15)] md:min-h-[260px] md:px-8">
+        <span class="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/15">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
+        </span>
+        <h3 class="mb-3 text-lg font-black">Our Vision</h3>
+        <p class="max-w-xs text-sm font-medium leading-6 text-white/90">{{ site_settings.vision|default:"Strong, resilient families living with dignity, hope, and opportunity." }}</p>
+      </article>
+
+      <article class="flex flex-col items-center justify-center rounded-[18px] border border-gfs-green/25 bg-white px-7 py-8 text-center shadow-[0_16px_40px_rgba(16,36,50,0.06)] md:min-h-[260px] md:px-8">
+        <span class="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-xl border border-gfs-green/20 bg-gfs-cream text-gfs-green">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v3M21 12h-3"/></svg>
+        </span>
+        <h3 class="mb-3 text-lg font-black text-gfs-green">Our Mission</h3>
+        <p class="max-w-xs text-sm font-medium leading-6 text-slate-500">{{ site_settings.mission|default:"To walk alongside families through compassionate care, practical support, and sustainable community programs." }}</p>
+      </article>
+
+      <article class="flex flex-col items-center justify-center rounded-[18px] bg-gfs-green px-7 py-8 text-center text-white shadow-[0_16px_40px_rgba(22,124,169,0.15)] md:min-h-[260px] md:px-8">
+        <span class="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/15">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12l3 3 5-6M12 3l2.2 2.2 3.1-.1.1 3.1L20 10l-1.8 2.6.1 3.1-3.1.1L13 18l-2.2-2.2-3.1.1-.1-3.1L5 11l1.8-2.6-.1-3.1 3.1-.1L12 3z"/></svg>
+        </span>
+        <h3 class="mb-3 text-lg font-black">Our Values</h3>
+        <p class="max-w-xs text-sm font-bold leading-6 text-white/90">
+          {% for value in values|slice:":4" %}{{ value.title }}{% if not forloop.last %} · {% endif %}{% empty %}Compassion · Integrity · Faith · Service{% endfor %}
+        </p>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="section-padding soft-pattern">
-  <div class="container-main" x-data="{ rail: null }" x-init="rail = $refs.services">
+  <div class="container-main">
     <div class="flex items-end justify-between gap-4 mb-9">
       <div>
-        <p class="text-gfs-green text-sm font-bold uppercase tracking-wider mb-2">Together We Can Change More Lives</p>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900">Our Non-Profit Services You Must Love</h2>
+        <p class="text-gfs-green text-sm font-bold uppercase tracking-wider mb-2">What We Do</p>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900">Programs that strengthen families</h2>
       </div>
-      <div class="hidden sm:flex gap-2">
-        <button type="button" @click="rail.scrollBy({ left: -360, behavior: 'smooth' })" class="w-10 h-10 rounded-full bg-white shadow grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
-        <button type="button" @click="rail.scrollBy({ left: 360, behavior: 'smooth' })" class="w-10 h-10 rounded-full bg-white shadow grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+      <a href="{% url 'programs:list' %}" class="hidden rounded-full border border-gfs-green px-5 py-2.5 text-sm font-bold text-gfs-green transition hover:bg-gfs-green hover:text-white sm:inline-flex">View all programs</a>
     </div>
-    <div x-ref="services" class="flex gap-6 overflow-x-auto snap-x pb-4">
-      {% for service in services %}
-      <article class="snap-start min-h-[360px] min-w-[300px] sm:min-w-[370px] bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition group">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for program in programs %}
+      <article class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
         <div class="aspect-[16/10] image-fallback overflow-hidden">
-          {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">{% endif %}
+          {% if program.image %}<img src="{{ program.image.url }}" alt="{{ program.title }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">{% endif %}
         </div>
         <div class="p-5 md:p-6">
-          <h3 class="text-lg md:text-xl font-black text-gray-900 mb-2">{{ service.title }}</h3>
-          <p class="text-base text-gray-600 leading-relaxed mb-4">{{ service.short_description|truncatewords:20 }}</p>
-          <a href="{{ service.get_absolute_url }}" class="inline-flex items-center gap-2 text-gfs-green text-sm md:text-base font-bold">View Details <span>+</span></a>
+          <p class="mb-2 text-xs font-bold uppercase tracking-wider text-gfs-green">GFS Program</p>
+          <h3 class="mb-2 text-xl font-black text-gray-900">{{ program.title }}</h3>
+          <p class="mb-4 text-base leading-relaxed text-gray-600">{{ program.short_description|truncatewords:22 }}</p>
+          <a href="{{ program.get_absolute_url }}" class="inline-flex items-center gap-2 text-sm font-bold text-gfs-green md:text-base">Explore program <span aria-hidden="true">→</span></a>
         </div>
       </article>
       {% empty %}
-      <p class="text-gray-500">Services will appear here once published.</p>
+      <p class="text-gray-500 md:col-span-2 lg:col-span-3">Programs will appear here once published.</p>
       {% endfor %}
     </div>
+    <a href="{% url 'programs:list' %}" class="mt-7 inline-flex rounded-full bg-gfs-green px-5 py-3 text-sm font-bold text-white sm:hidden">View all programs</a>
   </div>
 </section>
 
@@ -159,14 +197,14 @@
   <div class="container-main">
     <div class="text-center mb-10">
       <p class="text-gfs-green text-sm font-bold uppercase tracking-wider mb-2">Our Complete Projects</p>
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900">Our Complete Projects You Must Love</h2>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900">See our work in action</h2>
     </div>
     <div class="grid md:grid-cols-4 gap-5 lg:gap-6 auto-rows-[280px]">
       {% for project in projects %}
       <a href="{{ project.get_absolute_url }}" class="relative rounded-2xl overflow-hidden group image-fallback {% if forloop.first %}md:col-span-2 md:row-span-2{% elif forloop.counter == 4 %}md:col-span-2{% endif %}">
         {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500">{% endif %}
         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-        <div class="absolute left-5 right-5 bottom-5 text-white">
+        <div class="absolute left-5 right-5 bottom-5 text-white {% if forloop.counter == 4 %}hidden{% endif %}">
           <p class="text-xs uppercase tracking-wider text-blue-100">{{ project.category|default:project.get_status_display }}</p>
           <h3 class="text-xl md:text-2xl font-black">{{ project.title }}</h3>
         </div>
@@ -184,20 +222,43 @@
   </div>
 </section>
 
-<section class="relative py-24 lg:py-32 image-fallback overflow-hidden wave-top wave-bottom">
-  <div class="absolute inset-0 bg-black/45"></div>
-  <div class="relative mx-auto max-w-5xl px-4 text-center text-white">
-    <p class="text-xs font-bold uppercase tracking-[0.25em] text-blue-100 mb-4">Support families with purpose</p>
-    <h2 class="text-3xl md:text-5xl lg:text-6xl font-black leading-tight mb-7">Families Need Your Help By Donating Today</h2>
-    <a href="{% url 'donations:donate' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gfs-green text-white text-sm md:text-base font-bold hover:bg-gfs-dark transition">Donate Now <span>+</span></a>
+<section class="border-t border-gray-100 bg-white py-16 lg:py-20" aria-labelledby="partners-title">
+  <div class="container-main text-center">
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gfs-green">Working Together</p>
+    <h2 id="partners-title" class="text-3xl font-black text-[#102432] md:text-4xl">Our Trusted Partners</h2>
+    <span class="mx-auto mt-4 block h-0.5 w-20 bg-gfs-gold" aria-hidden="true"></span>
+    <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-500">We collaborate with trusted local, regional, and global partners to create lasting impact for families and communities.</p>
+
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 md:gap-x-14 lg:gap-x-16">
+      {% for partner in partners %}
+        {% if partner.website %}<a href="{{ partner.website }}" target="_blank" rel="noopener" class="group flex h-24 w-40 items-center justify-center rounded-xl px-4 transition hover:bg-gfs-cream" aria-label="Visit {{ partner.name }} website">{% else %}<div class="flex h-24 w-40 items-center justify-center rounded-xl px-4">{% endif %}
+          {% if partner.logo %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-20 max-w-full object-contain grayscale opacity-70 transition duration-300 group-hover:grayscale-0 group-hover:opacity-100">
+          {% else %}
+          <span class="text-center text-sm font-black text-gray-500">{{ partner.name }}</span>
+          {% endif %}
+        {% if partner.website %}</a>{% else %}</div>{% endif %}
+      {% empty %}
+      <div class="flex h-28 w-52 items-center justify-center rounded-2xl border border-gray-100 bg-white px-6 shadow-sm">
+        {% if site_settings.logo %}
+        <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.organization_name }}" class="max-h-20 max-w-full object-contain">
+        {% else %}
+        <img src="{% static 'images/logo.png' %}" alt="{{ site_settings.organization_name|default:'Global Family Succour Organization' }}" class="max-h-20 max-w-full object-contain">
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
+{% comment %}
+Testimonials, homepage contact form, and latest news were intentionally removed.
+Their dedicated public pages and dashboard content remain available.
 <section class="section-padding bg-white" x-data="{ active: 0, count: {{ testimonials|length|default:1 }} }">
   <div class="container-main">
     <div class="flex items-end justify-between gap-4 mb-8">
       <div><p class="text-gfs-green text-sm font-bold uppercase tracking-wider mb-2">Testimonials</p><h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-gray-900">What People Say About Us</h2></div>
-      <a href="{% url 'engagement:contact' %}" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-gfs-green text-white text-sm font-bold">All Testimonials</a>
+      <a href="{% url 'engagement:contact' %}" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-gfs-green text-white text-sm font-bold">Share your story</a>
     </div>
     <div class="grid lg:grid-cols-[0.9fr_1.6fr] gap-8 items-center">
       <div class="bg-gfs-cream rounded-2xl p-8 text-center">
@@ -224,8 +285,8 @@
         {% endfor %}
         {% if testimonials|length > 1 %}
         <div class="flex justify-end gap-2 mt-6">
-          <button type="button" @click="active = (active - 1 + count) % count" class="w-10 h-10 rounded-full border border-gray-200 grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
-          <button type="button" @click="active = (active + 1) % count" class="w-10 h-10 rounded-full border border-gray-200 grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" aria-label="Previous testimonial" @click="active = (active - 1 + count) % count" class="w-10 h-10 rounded-full border border-gray-200 grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+          <button type="button" aria-label="Next testimonial" @click="active = (active + 1) % count" class="w-10 h-10 rounded-full border border-gray-200 grid place-items-center text-gfs-green"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
         </div>
         {% endif %}
       </div>
@@ -245,17 +306,19 @@
       </div>
       <div class="bg-gfs-green p-6 sm:p-10 lg:p-12 text-white">
         <p class="text-blue-100 text-sm font-bold uppercase tracking-wider mb-2">Contact Us</p>
-        <h2 class="text-3xl md:text-4xl font-black mb-6">Send Us Message For Support</h2>
+        <h2 class="text-3xl md:text-4xl font-black mb-3">How can we support you?</h2>
+        <p class="mb-7 text-white/80">Send a confidential message and our team will get back to you.</p>
         <form method="post" action="{% url 'engagement:contact' %}" class="space-y-4">
           {% csrf_token %}
-          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+          <label class="sr-only" for="contact-website">Leave this field empty</label>
+          <input id="contact-website" type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
           <div class="grid sm:grid-cols-2 gap-4">
-            <input type="text" name="name" required class="form-input rounded-lg text-gray-900" placeholder="Full Name">
-            <input type="email" name="email" required class="form-input rounded-lg text-gray-900" placeholder="Email Address">
-            <input type="text" name="phone" class="form-input rounded-lg text-gray-900" placeholder="Phone Number">
-            <input type="text" name="subject" required class="form-input rounded-lg text-gray-900" placeholder="Subject">
+            <div><label for="contact-name" class="mb-1.5 block text-sm font-semibold">Full name</label><input id="contact-name" type="text" name="name" autocomplete="name" required class="form-input rounded-lg text-gray-900" placeholder="Your full name"></div>
+            <div><label for="contact-email" class="mb-1.5 block text-sm font-semibold">Email address</label><input id="contact-email" type="email" name="email" autocomplete="email" required class="form-input rounded-lg text-gray-900" placeholder="you@example.com"></div>
+            <div><label for="contact-phone" class="mb-1.5 block text-sm font-semibold">Phone number <span class="font-normal text-white/70">(optional)</span></label><input id="contact-phone" type="tel" name="phone" autocomplete="tel" class="form-input rounded-lg text-gray-900" placeholder="+250 ..."></div>
+            <div><label for="contact-subject" class="mb-1.5 block text-sm font-semibold">Subject</label><input id="contact-subject" type="text" name="subject" required class="form-input rounded-lg text-gray-900" placeholder="How can we help?"></div>
           </div>
-          <textarea name="message" required rows="6" class="form-input rounded-lg text-gray-900" placeholder="Type your message"></textarea>
+          <div><label for="contact-message" class="mb-1.5 block text-sm font-semibold">Message</label><textarea id="contact-message" name="message" required rows="6" class="form-input rounded-lg text-gray-900" placeholder="Tell us what you need"></textarea></div>
           <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#102432] text-white text-sm md:text-base font-bold hover:bg-white hover:text-gfs-green transition">Send Message <span>+</span></button>
         </form>
       </div>
@@ -289,4 +352,5 @@
     </div>
   </div>
 </section>
+{% endcomment %}
 {% endblock %}
