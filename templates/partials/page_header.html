@@ -1,9 +1,38 @@
-<section class="bg-gfs-green text-white py-12 lg:py-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    {% include 'partials/breadcrumbs.html' %}
-    <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold mt-2">{{ page_title }}</h1>
+<section class="relative isolate flex min-h-[220px] items-center justify-center overflow-hidden bg-[#102432] px-4 py-14 text-white sm:min-h-[260px] lg:min-h-[300px]" aria-labelledby="page-header-title">
+  {% if page_header_image %}
+  <img src="{{ page_header_image.url }}" alt="" class="absolute inset-0 -z-30 h-full w-full object-cover">
+  {% endif %}
+  <div class="absolute inset-0 -z-20 bg-[#102432]/80"></div>
+  <div class="absolute inset-0 -z-20 bg-gradient-to-r from-[#102432]/35 via-transparent to-[#102432]/35"></div>
+  <span class="absolute -left-12 -top-20 -z-10 h-44 w-44 rounded-full bg-white/15" aria-hidden="true"></span>
+  <span class="absolute left-32 -top-16 -z-10 h-28 w-28 rounded-full bg-white" aria-hidden="true"></span>
+
+  <div class="text-center">
+    <h1 id="page-header-title" class="font-display text-4xl font-bold tracking-[-0.02em] drop-shadow-sm sm:text-5xl lg:text-6xl">{{ page_title }}</h1>
     {% if page_subtitle %}
-    <p class="mt-4 text-lg text-blue-100 max-w-3xl">{{ page_subtitle }}</p>
+    <p class="mx-auto mt-4 max-w-2xl text-base text-white/85 sm:text-lg">{{ page_subtitle }}</p>
     {% endif %}
+    <nav aria-label="Breadcrumb" class="mt-6 inline-flex rounded-full border border-white/10 bg-white/15 px-6 py-3 text-sm font-semibold shadow-lg backdrop-blur-sm sm:text-base">
+      <ol class="flex items-center gap-2">
+        <li><a href="{% url 'pages:home' %}" class="transition hover:text-gfs-gold">Home</a></li>
+        {% if breadcrumbs %}
+        {% for crumb in breadcrumbs %}
+        <li class="flex items-center gap-2" {% if forloop.last %}aria-current="page"{% endif %}>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          {% if crumb.url %}
+          <a href="{{ crumb.url }}" class="transition hover:text-gfs-gold">{{ crumb.label }}</a>
+          {% else %}
+          <span>{{ crumb.label }}</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+        {% else %}
+        <li class="flex items-center gap-2" aria-current="page">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>{{ page_title }}</span>
+        </li>
+        {% endif %}
+      </ol>
+    </nav>
   </div>
 </section>

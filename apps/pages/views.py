@@ -53,9 +53,25 @@ class AboutView(TemplateView):
         ctx = super().get_context_data(**kwargs)
         page = Page.objects.filter(slug='about', is_published=True).first()
         settings = SiteSetting.load()
+        about_header_slide = (
+            HeroSlide.objects.filter(
+                is_published=True,
+                title__icontains='communit',
+            )
+            .exclude(image='')
+            .first()
+            or HeroSlide.objects.filter(is_published=True)
+            .exclude(image='')
+            .last()
+        )
         ctx.update({
             'page': page,
             'sections': page.sections.filter(is_published=True) if page else [],
+            'about_header_image': (
+                page.featured_image
+                if page and page.featured_image
+                else about_header_slide.image if about_header_slide else None
+            ),
             'values': Value.objects.filter(is_published=True),
             'team_members': TeamMember.objects.filter(is_published=True),
             'partners': Partner.objects.filter(is_published=True),

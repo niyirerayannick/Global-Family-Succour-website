@@ -1,11 +1,87 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-{% with page_title=page.title|default:"About Global Family Succour Organization" page_subtitle=page.intro %}
-{% include 'partials/page_header.html' %}
-{% endwith %}
+<section class="relative isolate flex min-h-[260px] items-center justify-center overflow-hidden bg-[#102432] px-4 py-14 text-white sm:min-h-[300px] lg:min-h-[340px]" aria-labelledby="about-page-title">
+  {% if about_header_image %}
+  <img src="{{ about_header_image.url }}" alt="" class="absolute inset-0 -z-30 h-full w-full object-cover">
+  {% endif %}
+  <div class="absolute inset-0 -z-20 bg-[#102432]/80"></div>
+  <div class="absolute inset-0 -z-20 bg-gradient-to-r from-[#102432]/35 via-transparent to-[#102432]/35"></div>
+  <span class="absolute -left-12 -top-20 -z-10 h-44 w-44 rounded-full bg-white/15" aria-hidden="true"></span>
+  <span class="absolute left-32 -top-16 -z-10 h-28 w-28 rounded-full bg-white" aria-hidden="true"></span>
 
-<section id="about-us" class="section-padding">
+  <div class="text-center">
+    <h1 id="about-page-title" class="font-display text-4xl font-bold tracking-[-0.02em] drop-shadow-sm sm:text-5xl lg:text-6xl">About Us</h1>
+    <nav aria-label="Breadcrumb" class="mt-6 inline-flex rounded-full border border-white/10 bg-white/15 px-6 py-3 text-sm font-semibold shadow-lg backdrop-blur-sm sm:text-base">
+      <ol class="flex items-center gap-2">
+        <li><a href="{% url 'pages:home' %}" class="transition hover:text-gfs-gold">Home</a></li>
+        <li class="flex items-center gap-2" aria-current="page">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span>About Us</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section id="about-us" class="section-padding overflow-hidden bg-white" aria-labelledby="about-introduction-title">
+  <div class="container-main">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+      <div class="order-2 lg:order-1">
+        <h2 id="about-introduction-title" class="mb-5 text-3xl font-black leading-tight text-gfs-green md:text-4xl">About Us</h2>
+        <div class="prose-gfs mb-7 max-w-2xl text-base leading-7 text-slate-500 md:leading-8">
+          {% if page and page.content %}
+          {{ page.content|safe }}
+          {% elif site_settings.who_we_are %}
+          {{ site_settings.who_we_are|safe }}
+          {% else %}
+          <p>Global Family Succour Organization is a Christian non-profit supporting families facing hardship through compassionate care, counseling, social assistance, and community development.</p>
+          {% endif %}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{% url 'programs:list' %}" class="inline-flex min-w-[170px] items-center justify-center gap-3 rounded-full bg-gfs-green px-6 py-3.5 text-sm font-black text-white shadow-[0_10px_24px_rgba(22,124,169,0.18)] transition hover:-translate-y-0.5 hover:bg-gfs-dark">Our Programs <span aria-hidden="true">→</span></a>
+          <a href="{% url 'engagement:contact' %}" class="inline-flex min-w-[150px] items-center justify-center gap-3 rounded-full bg-gfs-green px-6 py-3.5 text-sm font-black text-white shadow-[0_10px_24px_rgba(22,124,169,0.18)] transition hover:-translate-y-0.5 hover:bg-gfs-dark">Contact Us <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="relative order-1 mx-auto w-full max-w-[560px] lg:order-2">
+        <span class="absolute -left-7 top-10 h-36 w-36 rounded-full border-[12px] border-gfs-green/15" aria-hidden="true"></span>
+        <span class="absolute -right-8 bottom-8 h-24 w-24 rounded-full border-[10px] border-gfs-green/10" aria-hidden="true"></span>
+        <div class="relative aspect-[10/7] overflow-hidden rounded-[28px] border-4 border-white image-fallback shadow-[0_24px_65px_rgba(16,36,50,0.16)]">
+          {% if page and page.featured_image %}
+          <img src="{{ page.featured_image.url }}" alt="{{ page.title }}" class="h-full w-full object-cover">
+          {% elif site_settings.default_meta_image %}
+          <img src="{{ site_settings.default_meta_image.url }}" alt="{{ site_settings.organization_name }} supporting families and communities" class="h-full w-full object-cover">
+          {% else %}
+          <div class="grid h-full w-full place-items-center p-16"><img src="{% static 'images/logo.png' %}" alt="{{ site_settings.short_name|default:'GFS' }}" class="max-h-56 rounded-2xl bg-white/90 p-6 object-contain"></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div id="vision-mission-values" class="mt-12 grid gap-7 md:grid-cols-3 lg:mt-16">
+      <article class="flex flex-col items-center justify-center rounded-[18px] bg-gfs-green px-7 py-8 text-center text-white shadow-[0_16px_40px_rgba(22,124,169,0.15)] md:min-h-[260px]">
+        <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/15"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></span>
+        <h3 class="mb-3 text-lg font-black">Our Vision</h3>
+        <p class="max-w-xs text-sm font-medium leading-6 text-white/90">{{ site_settings.vision|default:"Strong, resilient families living with dignity, hope, and opportunity." }}</p>
+      </article>
+      <article class="flex flex-col items-center justify-center rounded-[18px] border border-gfs-green/25 bg-white px-7 py-8 text-center shadow-[0_16px_40px_rgba(16,36,50,0.06)] md:min-h-[260px]">
+        <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-gfs-green/20 bg-gfs-cream text-gfs-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v3M21 12h-3"/></svg></span>
+        <h3 class="mb-3 text-lg font-black text-gfs-green">Our Mission</h3>
+        <p class="max-w-xs text-sm font-medium leading-6 text-slate-500">{{ site_settings.mission|default:"To walk alongside families through compassionate care, practical support, and sustainable community programs." }}</p>
+      </article>
+      <article class="flex flex-col items-center justify-center rounded-[18px] bg-gfs-green px-7 py-8 text-center text-white shadow-[0_16px_40px_rgba(22,124,169,0.15)] md:min-h-[260px]">
+        <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl border border-white/25 bg-white/15"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12l3 3 5-6M12 3l2.2 2.2 3.1-.1.1 3.1L20 10l-1.8 2.6.1 3.1-3.1.1L13 18l-2.2-2.2-3.1.1-.1-3.1L5 11l1.8-2.6-.1-3.1 3.1-.1L12 3z"/></svg></span>
+        <h3 class="mb-3 text-lg font-black">Our Values</h3>
+        <p class="max-w-xs text-sm font-bold leading-6 text-white/90">{% for value in values|slice:":4" %}{{ value.title }}{% if not forloop.last %} · {% endif %}{% empty %}Compassion · Integrity · Faith · Service{% endfor %}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% comment %}Previous plain introduction retained in history; replaced by the homepage-style layout above.
+<section class="section-padding">
   <div class="max-w-4xl mx-auto prose-gfs">
     {% if page and page.content %}
       {{ page.content|safe }}
@@ -14,8 +90,9 @@
     {% endif %}
   </div>
 </section>
+{% endcomment %}
 
-<div id="vision-mission-values"></div>
+{% comment %}Detailed CMS sections and the duplicate values grid are intentionally hidden on the public About page.
 {% for section in sections %}
 <section class="section-padding {% cycle 'bg-gfs-cream' '' %}">
   <div class="max-w-7xl mx-auto">
@@ -77,10 +154,14 @@
 </section>
 {% endif %}
 
-{% if team_members %}
+{% endcomment %}
+
 <section id="team" class="section-padding bg-gfs-cream">
   <div class="max-w-7xl mx-auto">
-    <h2 class="font-display text-3xl font-bold text-gfs-green text-center mb-10">Team Members</h2>
+    <div class="mx-auto mb-10 max-w-2xl text-center">
+      <p class="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-gfs-green">The people behind our mission</p>
+      <h2 class="font-display text-3xl font-bold text-[#102432] md:text-4xl">Our Team</h2>
+    </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {% for member in team_members %}
       <div class="card p-6 text-center">
@@ -93,11 +174,14 @@
         <p class="text-sm text-gfs-gold">{{ member.position }}</p>
         {% if member.bio %}<p class="text-sm text-gray-600 mt-2">{{ member.bio|truncatewords:20 }}</p>{% endif %}
       </div>
+      {% empty %}
+      <div class="rounded-2xl border border-gfs-green/15 bg-white p-8 text-center sm:col-span-2 lg:col-span-4">
+        <p class="text-gray-500">Our team profiles will be published here soon.</p>
+      </div>
       {% endfor %}
     </div>
   </div>
 </section>
-{% endif %}
 
 {% if partners %}
 <section class="section-padding">
